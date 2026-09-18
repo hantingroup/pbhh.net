@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" href="/favicon.ico" />
-  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="16x16" href="/logos/16.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/logos/32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/logos/48.png" />
@@ -12,6 +12,10 @@
   <link rel="icon" type="image/png" sizes="128x128" href="/logos/128.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="/logos/192.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="/logos/512.png" />
+  <!-- Hex rather than the oklch() tokens: an unsupported colour function is dropped
+       whole in a meta content, with no cascade to fall back on. -->
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
   <link rel="canonical" href="https://pbhh.net/" />
   <meta property="og:title" content="平渹网" />
   <!-- <meta property="og:description" content="平渹网" /> -->
