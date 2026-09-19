@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import code404Glyph from '@/assets/404-glyphs/code404.svg'
-import hongGlyph from '@/assets/404-glyphs/hong.svg'
+import hongGlyph from '@/assets/404-glyphs/hong.svg?raw'
 import { Button } from '@/components/ui/button'
 
 const route = useRoute()
@@ -31,8 +31,10 @@ const currentPath = computed(() => {
           <img :src="code404Glyph" alt="" class="hong-404-layer hong-404-red">
         </span>
 
+        <!-- Inlined, not <img>: the glyph is currentColor, which only an inline SVG
+             can inherit -- that is what keeps it visible on --background in both themes. -->
         <span class="hong-character">
-          <img :src="hongGlyph" alt="" class="hong-glyph">
+          <span class="hong-glyph text-foreground [&>svg]:block [&>svg]:size-full" v-html="hongGlyph" />
         </span>
       </div>
 
@@ -61,7 +63,7 @@ const currentPath = computed(() => {
   min-height: calc(100dvh - 4rem);
   background:
     radial-gradient(circle at top, color-mix(in oklch, var(--foreground) 7%, transparent), transparent 38%),
-    linear-gradient(180deg, color-mix(in oklch, var(--muted) 70%, white), var(--background) 58%);
+    linear-gradient(180deg, color-mix(in oklch, var(--muted) 70%, var(--background)), var(--background) 58%);
 }
 
 .not-found-stage {

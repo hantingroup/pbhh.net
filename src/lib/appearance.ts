@@ -15,20 +15,33 @@ export function getInitialTheme(): ThemeMode {
   return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system'
 }
 
-export function applyTheme(mode: ThemeMode) {
-  if (mode === 'dark') {
-    document.documentElement.classList.add('dark')
-    return
-  }
+const FAVICON_LIGHT = '/favicon.svg'
+const FAVICON_DARK = '/favicon-dark.svg'
 
-  if (mode === 'light') {
-    document.documentElement.classList.remove('dark')
-    return
-  }
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
 
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  document.documentElement.classList.toggle('dark', prefersDark)
+let currentMode: ThemeMode = 'system'
+
+// The two favicons are fixed-colour files rather than one file with a
+// prefers-color-scheme rule, so the swap has to happen here. Following the
+// rendered theme rather than the system one is what makes it agree with the
+// page when 'light' or 'dark' is pinned against the system.
+function applyFavicon(dark: boolean) {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]')
+  if (link)
+    link.href = dark ? FAVICON_DARK : FAVICON_LIGHT
 }
+
+export function applyTheme(mode: ThemeMode) {
+  currentMode = mode
+  const dark = mode === 'dark' || (mode === 'system' && systemDark.matches)
+  document.documentElement.classList.toggle('dark', dark)
+  applyFavicon(dark)
+}
+
+// 'system' used to be sampled once and never revisited, so changing the OS theme
+// with the page open did nothing until a reload.
+systemDark.addEventListener('change', () => applyTheme(currentMode))
 
 export function getInitialLocale(): LocaleCode {
   const stored = localStorage.getItem(LOCALE_STORAGE_KEY)
