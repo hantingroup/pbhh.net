@@ -34,6 +34,12 @@ const READY_TIMEOUT_MS = 90_000
 const POLL_INTERVAL_MS = 300
 /** 前端在轮询 /status，失败后不能每次都重新 spawn —— 否则会一秒拉起一个进程。 */
 const RETRY_COOLDOWN_MS = 15_000
+/** Idle window before a Studio child we spawned is stopped. Override via DRIZZLE_STUDIO_IDLE_MS. */
+const DEFAULT_IDLE_MS = 15 * 60 * 1000
+const IDLE_MS = (() => {
+  const raw = Number(process.env.DRIZZLE_STUDIO_IDLE_MS)
+  return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_IDLE_MS
+})()
 
 const sleep = (ms: number) => new Promise<void>(done => setTimeout(done, ms))
 
@@ -51,6 +57,12 @@ const state = {
   lastOutput: [] as string[],
   error: null as string | null,
 }
+
+/** Only processes spawned by us are ours to reap; an external Studio URL is never killed. */
+let childProcess: ReturnType<typeof spawn> | null = null
+let idleTimer: ReturnType<typeof setInterval> | null = null
+let lastActivity = 0
+let reapingForIdle = false
 
 function pushOutput(line: string) {
   const trimmed = line.trim()
@@ -90,6 +102,7 @@ async function probe() {
 let booting: Promise<boolean> | null = null
 
 export async function ensureStudioRunning(): Promise<boolean> {
+  lastActivity = Date.now()
   if (await probe()) {
     state.status = 'running'
     state.error = null
@@ -139,6 +152,34 @@ async function boot(): Promise<boolean> {
   return false
 }
 
+function startIdleWatchdog() {
+  if (idleTimer)
+    return
+  const tick = Math.min(60_000, Math.max(1000, Math.floor(IDLE_MS / 2)))
+  idleTimer = setInterval(() => {
+    if (!childProcess || state.status !== 'running')
+      return
+    if (Date.now() - lastActivity < IDLE_MS)
+      return
+    console.info(`[studio] idle for ${Math.round(IDLE_MS / 60000)} min, stopping studio (pid ${state.pid})`)
+    reapingForIdle = true
+    childProcess.kill('SIGTERM')
+    // If it refuses to exit, force it after a short grace period.
+    setTimeout(() => {
+      if (reapingForIdle && childProcess)
+        childProcess.kill('SIGKILL')
+    }, 5000).unref()
+  }, tick)
+  idleTimer.unref()
+}
+
+function stopIdleWatchdog() {
+  if (!idleTimer)
+    return
+  clearInterval(idleTimer)
+  idleTimer = null
+}
+
 function spawnStudio() {
   state.status = 'starting'
   state.error = null
@@ -156,6 +197,10 @@ function spawnStudio() {
   )
 
   state.pid = child.pid ?? null
+  childProcess = child
+  lastActivity = Date.now()
+  reapingForIdle = false
+  startIdleWatchdog()
 
   const pipe = (stream: NodeJS.ReadableStream | null, level: 'info' | 'warn') => {
     if (!stream)
@@ -183,6 +228,8 @@ function spawnStudio() {
   child.on('error', (error) => {
     state.status = 'failed'
     state.pid = null
+    childProcess = null
+    stopIdleWatchdog()
     state.error = error.message
     pushOutput(`[spawn error] ${error.message}`)
     console.error('[studio] spawn failed', error)
@@ -190,6 +237,14 @@ function spawnStudio() {
 
   child.on('exit', (code, signal) => {
     state.pid = null
+    childProcess = null
+    stopIdleWatchdog()
+    if (reapingForIdle) {
+      reapingForIdle = false
+      state.status = 'idle'
+      state.error = null
+      return
+    }
     if (state.status === 'running' || state.status === 'starting')
       state.status = code === 0 ? 'idle' : 'failed'
     if (code !== 0 && !state.error)
