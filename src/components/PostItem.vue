@@ -132,7 +132,7 @@ function handleReplyClick() {
           {{ nickname }}
         </component>
         <span class="text-sm text-muted-foreground truncate">@{{ username }}</span>
-        <span class="text-muted-foreground text-sm shrink-0">· {{ timeStr(createdAt) }}</span>
+        <span class="text-muted-foreground text-sm shrink-0">{{ timeStr(createdAt) }}</span>
         <!--
           来源标记。`@click.stop` 是必需的：整张卡片就是一次「打开详情」的点击，
           不拦住的话点标记会同时开新标签页和跳详情。

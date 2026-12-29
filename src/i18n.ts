@@ -15,8 +15,8 @@ export const i18n = createI18n({
     'en-US': {
       short: {
         year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
+        month: 'short',
+        day: 'numeric',
       },
       long: {
         year: 'numeric',
@@ -30,7 +30,7 @@ export const i18n = createI18n({
     'zh-CN': {
       short: {
         year: 'numeric',
-        month: 'numeric',
+        month: 'short',
         day: 'numeric',
       },
       long: {
