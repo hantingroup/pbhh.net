@@ -43,7 +43,9 @@ export type SignUpBody = typeof signUpBody.static
 
 export const loginBody = t.Object({
   username: loginUsername,
-  password,
+  // 登录不套注册的 minLength 8：密码对不对由 bcrypt 判断，schema 只挡空值。
+  // 否则短密码在验证层就被 422 拦掉，永远走不到「凭据错误」那条分支。
+  password: t.String({ minLength: 1, maxLength: 100 }),
 })
 export type LoginBody = typeof loginBody.static
 

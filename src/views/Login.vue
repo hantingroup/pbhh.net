@@ -11,10 +11,10 @@ import { api, fetchUser } from '@/lib/api'
 
 const router = useRouter()
 const { t, te } = useI18n()
-const { loginUsername, password } = useValidators()
+const { loginUsername, loginPassword } = useValidators()
 const { fields, filled, hasErrors } = useFields({
   username: { type: 'text', autocomplete: 'username', validate: loginUsername },
-  password: { type: 'password', autocomplete: 'current-password', validate: password },
+  password: { type: 'password', autocomplete: 'current-password', validate: loginPassword },
 })
 
 async function handleSubmit(): Promise<string | void> {

@@ -20,6 +20,8 @@ const username: StringConstraints = {
 const loginUsername: StringConstraints = { minLength: 1, maxLength: 63 }
 const nickname: StringConstraints = { minLength: 1, maxLength: 20 }
 const password: StringConstraints = { minLength: 8, maxLength: 20 }
+/** 登录用：不套注册的 8 位下限，短密码也交给服务端判对错。 */
+const loginPassword: StringConstraints = { minLength: 1, maxLength: 100 }
 
 export type FieldValidator = (value: string) => string | undefined
 
@@ -48,5 +50,6 @@ export function useValidators(composer: Pick<Composer, 't' | 'te'> = useI18n()) 
     loginUsername: value => validateField(composer, loginUsername, value, 'username'),
     nickname: value => validateField(composer, nickname, value, 'nickname'),
     password: value => validateField(composer, password, value, 'password'),
+    loginPassword: value => validateField(composer, loginPassword, value, 'password'),
   } satisfies Record<string, FieldValidator>
 }
