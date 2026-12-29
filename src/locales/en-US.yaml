@@ -129,7 +129,7 @@ settings:
       get: Get code
       requestFailed: Failed to get code. Please try again later.
       hint: "Send the following verification code to the QQ bot:"
-      waiting: The code is valid for 10 minutes
+      waiting: The code is valid for {n} minutes
       polling: "Waiting for linking..."
       cancel: Cancel
       invalid: The verification code is incorrect or has expired
@@ -346,6 +346,7 @@ room:
       startConfirm: Start
       selectPlayers: Players
       timeoutLabel: Time per turn
+      seconds: "{n}s"
       banner: "Feihualing · \"{keyword}\""
       currentTurn: "{player}'s turn"
       yourTurnHint: "Please recite a line containing \"{keyword}\""

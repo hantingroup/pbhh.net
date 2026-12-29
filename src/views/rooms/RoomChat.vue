@@ -861,7 +861,7 @@ onUnmounted(() => {
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span class="tabular-nums font-mono text-xs font-semibold" :class="inviteCountdown <= 3 ? 'text-red-500' : 'text-amber-600 dark:text-amber-400'">
-            {{ inviteCountdown }}s
+            {{ t('room.game.fhl.seconds', { n: inviteCountdown }) }}
           </span>
           <template v-if="pendingInvite.host !== user?.username && pendingInvite.players.includes(user?.username ?? '')">
             <template v-if="inviteMyResponse === null">
@@ -888,7 +888,7 @@ onUnmounted(() => {
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span class="tabular-nums font-mono text-xs font-semibold" :class="voteCountdown <= 3 ? 'text-red-500' : 'text-blue-600 dark:text-blue-400'">
-            {{ voteCountdown }}s
+            {{ t('room.game.fhl.seconds', { n: voteCountdown }) }}
           </span>
           <template v-if="activeVote.voters.includes(user?.username ?? '')">
             <template v-if="voteMyResponse === null">
@@ -940,7 +940,7 @@ onUnmounted(() => {
               : ['border-amber-300', 'text-amber-700', 'dark:border-amber-600', 'dark:text-amber-400', 'hover:bg-amber-100', 'dark:hover:bg-amber-900/40']"
             @click="timeoutSecs = s"
           >
-            {{ s }}s
+            {{ t('room.game.fhl.seconds', { n: s }) }}
           </button>
         </div>
         <input
@@ -983,7 +983,7 @@ onUnmounted(() => {
             class="tabular-nums font-mono text-xs font-semibold"
             :class="countdown <= 10 ? 'text-red-500 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'"
           >
-            {{ countdown }}s
+            {{ t('room.game.fhl.seconds', { n: countdown }) }}
           </span>
           <span class="text-amber-600 dark:text-amber-400 text-xs">
             {{ t('room.game.fhl.currentTurn', { player: gameState.currentPlayer }) }}

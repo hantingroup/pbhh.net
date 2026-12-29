@@ -130,7 +130,7 @@ settings:
       get: 获取验证码
       requestFailed: 获取验证码失败，请稍后再试
       hint: 请将以下验证码发送给QQ机器人：
-      waiting: 验证码有效期10分钟
+      waiting: 验证码有效期{n}分钟
       polling: 等待绑定中…
       cancel: 取消
       invalid: 验证码不正确或已过期
@@ -347,6 +347,7 @@ room:
       startConfirm: 开始
       selectPlayers: 参与玩家
       timeoutLabel: 每轮限时
+      seconds: "{n}秒"
       banner: "飞花令 · 「{keyword}」"
       currentTurn: "轮到{player}"
       yourTurnHint: "请吟含「{keyword}」的诗句"

@@ -128,7 +128,7 @@ async function unbind() {
           <span class="text-2xl font-mono font-bold tracking-widest">{{ bindCode }}</span>
         </div>
         <p class="text-xs text-muted-foreground text-center">
-          {{ t('settings.bind.code.waiting') }}
+          {{ t('settings.bind.code.waiting', { n: 10 }) }}
         </p>
         <div class="flex items-center justify-center gap-2 text-xs text-muted-foreground">
           <Spinner class="size-3" />
