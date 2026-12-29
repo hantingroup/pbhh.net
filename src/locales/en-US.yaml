@@ -254,17 +254,17 @@ post:
     switchToArticle: Switch to article
     post:
       label: Post
-      hint: Up to 300 characters of plain text; synced in full.
       placeholder: "Write a post..."
       submit: Post
       tooLong: "Posts allow at most {max} characters."
       tooLongBytes: "Posts allow at most {max} bytes."
     article:
       label: Article
-      hint: "Needs a title, supports Markdown; synced as a link card."
-      titlePlaceholder: Title (required)
+      titlePlaceholder: Title
       placeholder: Write the body in Markdown
       submit: Publish
+      preview: Preview
+      edit: Edit
     reply:
       placeholder: "Write your reply..."
       submit: Reply

@@ -166,7 +166,7 @@ function handleReplyClick() {
       </div>
 
       <div class="mt-2">
-        <p v-if="title" class="font-bold text-sm mb-1">{{ title }}</p>
+        <p v-if="title" class="font-bold text-base mb-1">{{ title }}</p>
         <div
           v-if="isArticle"
           ref="contentRef"

@@ -255,17 +255,17 @@ post:
     switchToArticle: 改为文章
     post:
       label: 帖子
-      hint: 最多 300 字，纯文本；同步后展示全文。
-      placeholder: 写个帖子…
+      placeholder: 写点什么…
       submit: 发帖
       tooLong: "帖子最多 {max} 字。"
       tooLongBytes: "帖子最多 {max} 字节。"
     article:
       label: 文章
-      hint: 需标题，支持 Markdown；同步后显示为链接卡片。
-      titlePlaceholder: 标题（必填）
-      placeholder: 写正文，支持 Markdown
+      titlePlaceholder: 标题
+      placeholder: 写点什么…
       submit: 发布
+      preview: 预览
+      edit: 编辑
     reply:
       placeholder: 写下你的回复…
       submit: 回复

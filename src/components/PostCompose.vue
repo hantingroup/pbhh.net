@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FileText, Info, MessageSquare } from 'lucide-vue-next'
+import { Eye, FileText, MessageSquare, Pencil } from 'lucide-vue-next'
 import { createPostBody } from 'server/modules/posts/model'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
 import { Textarea } from '@/components/ui/textarea'
 import UserAvatar from '@/components/UserAvatar.vue'
+import { useMarkdown } from '@/composables/useMarkdown'
 import { validateField } from '@/composables/useValidators'
 import { api, user } from '@/lib/api'
 import { graphemeLength, SHORT_POST_MAX_BYTES, SHORT_POST_MAX_GRAPHEMES, utf8ByteLength } from '@/lib/text'
@@ -38,8 +39,8 @@ const mode = ref<ComposeMode>('post')
 const effectiveMode = computed<ComposeMode>(() => props.parentId ? 'post' : mode.value)
 
 const modeOptions = [
-  { value: 'post' as const, icon: MessageSquare, label: 'post.compose.post.label', hint: 'post.compose.post.hint' },
-  { value: 'article' as const, icon: FileText, label: 'post.compose.article.label', hint: 'post.compose.article.hint' },
+  { value: 'post' as const, icon: MessageSquare, label: 'post.compose.post.label' },
+  { value: 'article' as const, icon: FileText, label: 'post.compose.article.label' },
 ]
 
 const title = ref('')
@@ -47,6 +48,10 @@ const content = ref('')
 const titleTouched = ref(false)
 const submitting = ref(false)
 const serverError = ref('')
+const previewing = ref(false)
+
+const showPreview = computed(() => !props.parentId && effectiveMode.value === 'article' && previewing.value)
+const renderedPreview = useMarkdown(() => showPreview.value ? content.value : '')
 
 const graphemes = computed(() => graphemeLength(content.value))
 const bytes = computed(() => utf8ByteLength(content.value))
@@ -102,6 +107,12 @@ function setMode(next: ComposeMode) {
   if (props.parentId)
     return
   mode.value = next
+  if (next !== 'article')
+    previewing.value = false
+}
+
+function togglePreview() {
+  previewing.value = !previewing.value
 }
 
 const textareaRef = ref<{ $el: HTMLTextAreaElement } | null>(null)
@@ -115,6 +126,15 @@ function autoResize() {
 }
 
 watch(content, async () => {
+  if (showPreview.value)
+    return
+  await nextTick()
+  autoResize()
+})
+
+watch(showPreview, async (active) => {
+  if (active)
+    return
   await nextTick()
   autoResize()
 })
@@ -141,6 +161,7 @@ async function submit() {
   title.value = ''
   content.value = ''
   titleTouched.value = false
+  previewing.value = false
   mode.value = 'post'
   emit('posted')
 }
@@ -173,10 +194,20 @@ defineExpose({ focus })
         :avatar="user.avatar"
         size="size-7"
       />
-      <span v-if="user" class="font-bold text-sm">{{ user.nickname }}</span>
+      <span v-if="user" class="font-bold text-sm shrink-0">{{ user.nickname }}</span>
       <span v-if="replyTo" class="text-xs text-muted-foreground">
         {{ t('post.replyTo', { nickname: replyTo }) }}
       </span>
+
+      <Input
+        v-if="!parentId && effectiveMode === 'article'"
+        v-model="title"
+        :placeholder="t('post.compose.article.titlePlaceholder')"
+        :maxlength="titleMaxLength"
+        class="h-7 min-w-0 flex-1 border-none px-0 py-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-center font-bold text-base bg-transparent"
+        :aria-invalid="!!titleError"
+        @blur="titleTouched = true"
+      />
 
       <div v-if="!parentId" class="ml-auto flex items-center gap-1.5 shrink-0">
         <div
@@ -198,35 +229,18 @@ defineExpose({ focus })
           >
             <component :is="option.icon" class="size-3.5" />
             {{ t(option.label) }}
-            <span class="group/info relative -my-0.5 -mr-0.5 inline-flex shrink-0 p-0.5">
-              <Info class="size-3.5 opacity-70 transition-opacity group-hover/info:opacity-100" />
-              <span
-                role="tooltip"
-                class="pointer-events-none invisible opacity-0 absolute right-0 top-full mt-2 z-30 w-max max-w-56 rounded-lg border bg-popover px-3 py-2 text-xs font-normal leading-relaxed text-popover-foreground shadow-md transition-opacity group-hover/info:visible group-hover/info:opacity-100"
-              >
-                {{ t(option.hint) }}
-              </span>
-            </span>
           </button>
         </div>
       </div>
     </div>
 
     <div class="min-w-0">
-      <Input
-        v-if="!parentId && effectiveMode === 'article'"
-        v-model="title"
-        :placeholder="t('post.compose.article.titlePlaceholder')"
-        :maxlength="titleMaxLength"
-        class="border-none px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 font-bold text-base bg-transparent"
-        :aria-invalid="!!titleError"
-        @blur="titleTouched = true"
-      />
-      <p v-if="titleError" class="text-xs text-destructive mt-1">
+      <p v-if="titleError" class="text-xs text-destructive mb-1">
         {{ titleError }}
       </p>
 
       <Textarea
+        v-show="!showPreview"
         ref="textareaRef"
         v-model="content"
         :placeholder="textareaPlaceholder"
@@ -235,6 +249,20 @@ defineExpose({ focus })
         style="min-height: 4.5rem"
         @keydown="handleKeydown"
       />
+
+      <div
+        v-if="showPreview"
+        class="mt-1 min-h-[4.5rem] pt-1"
+      >
+        <div
+          v-if="content.trim()"
+          class="prose prose-sm max-w-none wrap-break-word"
+          v-html="renderedPreview"
+        />
+        <p v-else class="text-base text-muted-foreground">
+          {{ textareaPlaceholder }}
+        </p>
+      </div>
 
       <div
         v-if="!parentId && effectiveMode === 'post' && shortLimitExceeded"
@@ -256,17 +284,31 @@ defineExpose({ focus })
       </p>
 
       <div class="flex items-center justify-between pt-3 border-t mt-1">
-        <span
-          class="text-sm text-muted-foreground select-none tabular-nums"
-          :class="{ 'text-destructive': !!contentError || shortLimitExceeded }"
-        >
-          <template v-if="effectiveMode === 'post'">
-            {{ graphemes }}/{{ SHORT_POST_MAX_GRAPHEMES }}
-          </template>
-          <template v-else>
-            {{ content.length }}/{{ maxLength }}
-          </template>
-        </span>
+        <div class="flex items-center gap-2">
+          <span
+            class="text-sm text-muted-foreground select-none tabular-nums"
+            :class="{ 'text-destructive': !!contentError || shortLimitExceeded }"
+          >
+            <template v-if="effectiveMode === 'post'">
+              {{ graphemes }}/{{ SHORT_POST_MAX_GRAPHEMES }}
+            </template>
+            <template v-else>
+              {{ content.length }}/{{ maxLength }}
+            </template>
+          </span>
+          <Button
+            v-if="effectiveMode === 'article'"
+            type="button"
+            variant="ghost"
+            size="sm"
+            class="h-7 gap-1 rounded-full px-2.5 text-xs text-muted-foreground"
+            @click="togglePreview"
+          >
+            <Pencil v-if="previewing" class="size-3.5" />
+            <Eye v-else class="size-3.5" />
+            {{ previewing ? t('post.compose.article.edit') : t('post.compose.article.preview') }}
+          </Button>
+        </div>
         <div class="flex items-center gap-2">
           <Button
             v-if="parentId"
