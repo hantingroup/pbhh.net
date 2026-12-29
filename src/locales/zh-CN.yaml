@@ -10,11 +10,11 @@ nav:
   rooms: 聊天室
   hanting: 汉听
 home:
-  joinGroup: "点击链接加入群聊{group}"
-  notLoggedIn: "欢迎回到平渹网！您还没有登录，请{login}或{signup}。"
+  joinGroup: '点击链接加入群聊{group}'
+  notLoggedIn: '欢迎回到平渹网！您还没有登录，请{login}或{signup}。'
   loginLink: 登录
   signupLink: 注册
-  welcome: "{nickname}，欢迎回到平渹网。"
+  welcome: '{nickname}，欢迎回到平渹网。'
   joinGroupName: 【平渹网工作小组】
 common:
   cancel: 取消
@@ -22,13 +22,13 @@ common:
   back: 返回
 time:
   justNow: 刚刚
-  minutesAgo: "{n}分钟前"
-  hoursAgo: "{n}小时前"
+  minutesAgo: '{n}分钟前'
+  hoursAgo: '{n}小时前'
 validation:
-  required: "{label}不能为空"
-  minLength: "{label}至少{min}个字符"
-  maxLength: "{label}最多{max}个字符"
-  pattern: "{label}格式不正确"
+  required: '{label}不能为空'
+  minLength: '{label}至少{min}个字符'
+  maxLength: '{label}最多{max}个字符'
+  pattern: '{label}格式不正确'
 field:
   username:
     label: 用户名
@@ -217,18 +217,18 @@ settings:
         label: 同步历史帖
         hint: 把绑定之前写在这里、还没发到Bluesky的帖补发过去。标题不会跟着过去，回复会补进原来的讨论串。
         action: 立即同步
-        queued: "已排入{n}条，正在陆续发到Bluesky。"
-        errored: "另有{n}条出错，可以稍后再点一次。"
-        parentUnpublished: "还有{n}条回复因为父帖不在Bluesky上，永远补不过去。"
-        unusable: "另有{n}条正文为空或超过300字，Bluesky收不下。"
-        remaining: "还有{n}条没能同步。"
+        queued: '已排入{n}条，正在陆续发到Bluesky。'
+        errored: '另有{n}条出错，可以稍后再点一次。'
+        parentUnpublished: '还有{n}条回复因为父帖不在Bluesky上，永远补不过去。'
+        unusable: '另有{n}条正文为空或超过300字，Bluesky收不下。'
+        remaining: '还有{n}条没能同步。'
         nothing: 没有需要同步的帖子。
         publishDisabled: 请先打开上面「把这里的题壁和点赞同步发到Bluesky」开关。
         failed: 同步失败，请稍后再试。
     unbind:
       action: 解绑
       confirmTitle: 确认解绑atproto？
-      confirmDescription: "如果你已经把自己的Bluesky handle改成了{handle}，解绑会让它当场失效，Bluesky会把你的handle打回原样。确定继续？"
+      confirmDescription: '如果你已经把自己的Bluesky handle改成了{handle}，解绑会让它当场失效，Bluesky会把你的handle打回原样。确定继续？'
       keepsPosts: 解绑不会删除你在Bluesky上已经发布的帖子。
       failed: 解绑失败，请稍后再试
     reasons:
@@ -239,17 +239,17 @@ settings:
       handleUnresolved: 授权成功，但没能从你的PDS读到handle。
       didTakenByOther: 这个atproto账号已经绑定了本站的另一个用户。
       handleTakenByOther: 这个handle已经被本站的另一个用户绑定。
-      unknown: "绑定失败（{reason}）。"
+      unknown: '绑定失败（{reason}）。'
 # ── posts ──
 post:
   title: 题壁
   empty: 暂无题壁，成为第一个留壁的人吧
-  loginRequired: "{login}后才能题壁"
+  loginRequired: '{login}后才能题壁'
   deleteConfirm: 删除题壁
   deleteDescription: 此操作不可撤销，题壁将被永久删除。
-  replyTo: "回复：{nickname}"
-  quote: "{nickname}：{content}"
-  quoteNameOnly: "{nickname}"
+  replyTo: '回复：{nickname}'
+  quote: '{nickname}：{content}'
+  quoteNameOnly: '{nickname}'
   compose:
     typeLabel: 内容类型
     switchToArticle: 改为文章
@@ -257,8 +257,8 @@ post:
       label: 帖子
       placeholder: 写点什么…
       submit: 发帖
-      tooLong: "帖子最多{max}字。"
-      tooLongBytes: "帖子最多{max}字节。"
+      tooLong: '帖子最多{max}字。'
+      tooLongBytes: '帖子最多{max}字节。'
     article:
       label: 文章
       titlePlaceholder: 标题
@@ -270,15 +270,15 @@ post:
       placeholder: 写下你的回复…
       submit: 回复
   thread:
-    expand: "展开{n}条回复"
-    collapse: "收起{n}条回复"
-    continue: "查看后续{n}条回复"
+    expand: '展开{n}条回复'
+    collapse: '收起{n}条回复'
+    continue: '查看后续{n}条回复'
   comments: 评论
   readMore: 展开全文
   mirrored: 来自Bluesky
   mirroredHint: 同步自TA的Bluesky账号，赞数只统计本站。
   notFound: 题壁不存在
-  replyCount: "{n}条回复"
+  replyCount: '{n}条回复'
 # ── inbox & mail ──
 inbox:
   title: 收件箱
@@ -286,7 +286,7 @@ inbox:
   read: 已读
   like: 赞了你的题壁
   likeActorsSep: 、
-  likeActors: "等{count}人"
+  likeActors: '等{count}人'
   reply: 回复了你的题壁
   post: 发布了新题壁
   mail: 发来了一封邮件
@@ -298,7 +298,7 @@ mail:
   compose:
     title: 写邮件
     description: 请使用英文分号 ; 分隔多个邮箱地址。
-    address: "收件地址：{address}"
+    address: '收件地址：{address}'
     recipients: 收件地址
     recipientPlaceholder: 请输入邮箱地址，多个地址请使用英文分号 ; 分隔
     subject: 主题
@@ -327,15 +327,15 @@ room:
   create: 创建
   loading: 加载中…
   empty: 还没有聊天室，来创建第一个吧！
-  deleteConfirm: "删除聊天室「{name}」"
+  deleteConfirm: '删除聊天室「{name}」'
   deleteDescription: 此操作不可撤销，聊天室及全部消息将被永久删除。
   joined: 加入了房间
   left: 离开了房间
-  online: "{count}人在线"
-  observers: "{count}人旁观"
-  unnamed: "房间 #{id}"
+  online: '{count}人在线'
+  observers: '{count}人旁观'
+  unnamed: '房间 #{id}'
   messagePlaceholder: 输入消息…
-  loginRequired: "{login}后才能发言"
+  loginRequired: '{login}后才能发言'
   rename: 重命名
   renamePlaceholder: 房间名称
   game:
@@ -347,14 +347,14 @@ room:
       startConfirm: 开始
       selectPlayers: 参与玩家
       timeoutLabel: 每轮限时
-      seconds: "{n}秒"
-      banner: "飞花令 · 「{keyword}」"
-      currentTurn: "轮到{player}"
-      yourTurnHint: "请吟含「{keyword}」的诗句"
-      waitingFor: "等待{player}出句…"
-      poemPlaceholder: "含「{keyword}」的诗句"
-      inviteEvent: "{host}发起了飞花令「{keyword}」邀请"
-      inviteBanner: "{host}邀请你参加飞花令「{keyword}」"
+      seconds: '{n}秒'
+      banner: '飞花令 · 「{keyword}」'
+      currentTurn: '轮到{player}'
+      yourTurnHint: '请吟含「{keyword}」的诗句'
+      waitingFor: '等待{player}出句…'
+      poemPlaceholder: '含「{keyword}」的诗句'
+      inviteEvent: '{host}发起了飞花令「{keyword}」邀请'
+      inviteBanner: '{host}邀请你参加飞花令「{keyword}」'
       waitingInvites: 等待其他玩家响应…
       accept: 接受
       accepted: 已接受，等待其他人…
@@ -362,31 +362,31 @@ room:
       declined: 已拒绝
       cancelledEvent: 飞花令邀请已取消（参与玩家不足）
       startHint: 输入 !飞花令 <字> 开始游戏，输入 !结束 结束游戏
-      start: "飞花令开始！关键字「{keyword}」，参与者：{players}，先由{player}起句"
+      start: '飞花令开始！关键字「{keyword}」，参与者：{players}，先由{player}起句'
       endCommand: 飞花令已结束
-      endWinner: "飞花令结束！{winner}获胜！"
-      valid: "{username} ✓ → 下一位：{next}"
-      invalid: "{username} ✗（{reason}）出局 → 下一位：{next}"
-      invalidGameOver: "{username} ✗（{reason}）出局，游戏结束！{winner}获胜！"
+      endWinner: '飞花令结束！{winner}获胜！'
+      valid: '{username} ✓ → 下一位：{next}'
+      invalid: '{username} ✗（{reason}）出局 → 下一位：{next}'
+      invalidGameOver: '{username} ✗（{reason}）出局，游戏结束！{winner}获胜！'
       reason:
         timeout: 超时
         noKeyword: 未含关键字
         duplicate: 诗句重复
         invalidPoem: 非真实诗句
       surrender: 投降
-      duplicateEvent: "诗句已重复，请{username}继续作答"
-      voteEvent: "正在投票：「{content}」是否为真实诗句？"
-      voteBanner: "投票：「{content}」是否为真实诗句？（{username}提交）"
+      duplicateEvent: '诗句已重复，请{username}继续作答'
+      voteEvent: '正在投票：「{content}」是否为真实诗句？'
+      voteBanner: '投票：「{content}」是否为真实诗句？（{username}提交）'
       voteYes: 有效
       votedYes: 已投有效，等待其他人…
       voteNo: 无效
       votedNo: 已投无效，等待其他人…
-      voteValid: "投票通过（{yes}票有效 / {no}票无效）"
-      voteInvalid: "投票否决（{yes}票有效 / {no}票无效）"
+      voteValid: '投票通过（{yes}票有效 / {no}票无效）'
+      voteInvalid: '投票否决（{yes}票有效 / {no}票无效）'
 # ── hanting ──
 hanting:
   title: 汉听大词库
-  total: "共{count}条"
+  total: '共{count}条'
   notFound: 未找到词语
   emptyTitle: 词库还是空的
   emptyHint: 当前环境还没有导入汉听词条，导入后即可随机出题。
@@ -413,10 +413,10 @@ hanting:
     example: 例句错误
     duplicate: 重复词条
     other: 其他问题
-    loginRequired: "{login}后才能反馈"
+    loginRequired: '{login}后才能反馈'
     loginLink: 登录
     submitted: 已反馈
-    count: "{count}人反馈"
+    count: '{count}人反馈'
   flag:
     guzong: 古总
     easterEgg: 彩蛋
@@ -434,7 +434,7 @@ hanting:
     K: 扩展杯
     L: 丽句/元晓/江左玉
     M: 萌进杯
-    "N": 脑洞大会
+    N: 脑洞大会
     O: 肴馔盏
     P: 拼释会
     Q: 启莱杯/千秋梦
@@ -445,5 +445,5 @@ hanting:
     V: 五行法会
     W: 物生行
     X: 夏季联赛
-    "Y": 螈汁杯
+    Y: 螈汁杯
     Z: 祯休会
