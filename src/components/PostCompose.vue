@@ -38,8 +38,8 @@ const mode = ref<ComposeMode>('post')
 const effectiveMode = computed<ComposeMode>(() => props.parentId ? 'post' : mode.value)
 
 const modeOptions = [
-  { value: 'post' as const, icon: MessageSquare, label: 'post.mode.post.label', hint: 'post.mode.post.hint' },
-  { value: 'article' as const, icon: FileText, label: 'post.mode.article.label', hint: 'post.mode.article.hint' },
+  { value: 'post' as const, icon: MessageSquare, label: 'post.compose.post.label', hint: 'post.compose.post.hint' },
+  { value: 'article' as const, icon: FileText, label: 'post.compose.article.label', hint: 'post.compose.article.hint' },
 ]
 
 const title = ref('')
@@ -69,9 +69,9 @@ const contentError = computed(() => {
     return base
   if (effectiveMode.value === 'post') {
     if (graphemes.value > SHORT_POST_MAX_GRAPHEMES)
-      return t('post.mode.post.tooLong', { max: SHORT_POST_MAX_GRAPHEMES })
+      return t('post.compose.post.tooLong', { max: SHORT_POST_MAX_GRAPHEMES })
     if (bytes.value > SHORT_POST_MAX_BYTES)
-      return t('post.mode.post.tooLongBytes', { max: SHORT_POST_MAX_BYTES })
+      return t('post.compose.post.tooLongBytes', { max: SHORT_POST_MAX_BYTES })
   }
   return ''
 })
@@ -88,14 +88,14 @@ const textareaPlaceholder = computed(() => {
   if (props.placeholder)
     return props.placeholder
   if (props.parentId)
-    return t('post.reply.placeholder')
-  return effectiveMode.value === 'article' ? t('post.mode.article.placeholder') : t('post.mode.post.placeholder')
+    return t('post.compose.reply.placeholder')
+  return effectiveMode.value === 'article' ? t('post.compose.article.placeholder') : t('post.compose.post.placeholder')
 })
 
 const submitLabel = computed(() => {
   if (props.parentId)
-    return t('post.reply.submit')
-  return effectiveMode.value === 'article' ? t('post.mode.article.submit') : t('post.compose.submit')
+    return t('post.compose.reply.submit')
+  return effectiveMode.value === 'article' ? t('post.compose.article.submit') : t('post.compose.post.submit')
 })
 
 function setMode(next: ComposeMode) {
@@ -135,7 +135,7 @@ async function submit() {
       )
   submitting.value = false
   if (error) {
-    serverError.value = t('post.errors.postFailed')
+    serverError.value = t('error.postFailed')
     return
   }
   title.value = ''
@@ -182,7 +182,7 @@ defineExpose({ focus })
         <div
           class="inline-flex items-stretch divide-x divide-border rounded-full border bg-muted/40"
           role="tablist"
-          :aria-label="t('post.mode.label')"
+          :aria-label="t('post.compose.typeLabel')"
         >
           <button
             v-for="option in modeOptions"
@@ -216,7 +216,7 @@ defineExpose({ focus })
       <Input
         v-if="!parentId && effectiveMode === 'article'"
         v-model="title"
-        :placeholder="t('post.mode.article.titlePlaceholder')"
+        :placeholder="t('post.compose.article.titlePlaceholder')"
         :maxlength="titleMaxLength"
         class="border-none px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 font-bold text-base bg-transparent"
         :aria-invalid="!!titleError"
@@ -248,7 +248,7 @@ defineExpose({ focus })
           class="h-7 rounded-full px-3 text-xs"
           @click="setMode('article')"
         >
-          {{ t('post.mode.switchToArticle') }}
+          {{ t('post.compose.switchToArticle') }}
         </Button>
       </div>
       <p v-else-if="contentError" class="text-sm text-destructive mt-2">

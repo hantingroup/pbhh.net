@@ -96,7 +96,7 @@ watch(() => props.id, load)
       <Spinner />
     </div>
     <div v-else-if="notFound" class="text-center text-muted-foreground py-8">
-      {{ t('mail.notFound') }}
+      {{ t('mail.detail.notFound') }}
     </div>
     <div v-else-if="mail" class="rounded-xl border bg-card p-5 shadow-sm space-y-4">
       <div class="flex items-start gap-3">
@@ -105,19 +105,19 @@ watch(() => props.id, load)
         </div>
         <div class="min-w-0 flex-1 space-y-1">
           <h1 class="text-xl font-semibold wrap-break-word">
-            {{ mail.subject || t('mail.noSubject') }}
+            {{ mail.subject || t('mail.detail.noSubject') }}
           </h1>
           <p class="text-sm text-muted-foreground break-all">
-            {{ t('mail.from') }}{{ mail.fromAddress }}
+            {{ t('mail.detail.from') }}{{ mail.fromAddress }}
           </p>
           <p v-if="mailDate" class="text-xs text-muted-foreground">
-            {{ t('mail.receivedAt') }}{{ d(mailDate, 'long') }}
+            {{ t('mail.detail.receivedAt') }}{{ d(mailDate, 'long') }}
           </p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <Button variant="outline" size="sm" class="gap-1.5" @click="replyMail">
             <Reply class="size-4" />
-            {{ t('mail.reply') }}
+            {{ t('mail.actions.reply') }}
           </Button>
 
           <AlertDialog>
@@ -128,8 +128,8 @@ watch(() => props.id, load)
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>{{ t('mail.deleteConfirm') }}</AlertDialogTitle>
-                <AlertDialogDescription>{{ t('mail.deleteDescription') }}</AlertDialogDescription>
+                <AlertDialogTitle>{{ t('mail.detail.deleteConfirm') }}</AlertDialogTitle>
+                <AlertDialogDescription>{{ t('mail.detail.deleteDescription') }}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>{{ t('common.cancel') }}</AlertDialogCancel>
@@ -139,7 +139,7 @@ watch(() => props.id, load)
                   @click.prevent="deleteMail"
                 >
                   <Spinner v-if="deleting" data-icon="inline-start" />
-                  {{ deleting ? t('mail.deleting') : t('mail.delete') }}
+                  {{ deleting ? t('mail.detail.deleting') : t('mail.actions.delete') }}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -156,7 +156,7 @@ watch(() => props.id, load)
       />
       <div v-else-if="safeHtml" class="prose prose-sm max-w-none dark:prose-invert" v-html="safeHtml" />
       <p v-else class="text-sm text-muted-foreground">
-        {{ t('mail.emptyBody') }}
+        {{ t('mail.detail.emptyBody') }}
       </p>
     </div>
   </div>

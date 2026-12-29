@@ -1,12 +1,6 @@
+# ── base ──
 brand:
   name: 平渹网
-home:
-  joinGroup: 点击链接加入群聊{group}
-  notLoggedIn: 欢迎回到平渹网！您还没有登录，请{login}或{signup}。
-  loginLink: 登录
-  signupLink: 注册
-  welcome: '{nickname}，欢迎回到平渹网。'
-  joinGroupName: 【平渹网工作小组】
 nav:
   profile: 主页
   inbox: 收件箱
@@ -15,88 +9,26 @@ nav:
   post: 题壁
   rooms: 聊天室
   hanting: 汉听
-login:
-  title: 登录
-  submit: 登录
-  submitting: 登录中…
-  noAccount: 还没有账户？
-  signupLink: 立即注册
-signup:
-  title: 注册
-  submit: 注册
-  submitting: 注册中…
-  usernameHint: 用户名就是你的个人地址（如 alice.pbhh.net），不区分大小写，注册后不可变更。
-  nicknameHint: 昵称用于页面展示，注册后可在个人资料或设置中修改。
-  hasAccount: 已有账户？
-  loginLink: 立即登录
-profile:
-  title: 个人资料
-  save: 保存
-  saving: 保存中…
-  saved: 已保存
-  uploadAvatar: 上传头像
-  connectGravatar: 连接 Gravatar
-  gravatarConnected: 已连接 Gravatar
-settings:
-  title: 设置
-  tabs:
-    profile: 个人资料
-    appearance: 外观设置
-    bind: 平台绑定
-    atproto: atproto 绑定
-    notifications: 通知设置
-    hitokoto: 一言来源
-  appearance:
-    themeTitle: 外观主题
-    languageTitle: 界面语言
-    themeDescription: 选择界面的明暗模式与整体显示风格。
-    languageDescription: 选择平台界面使用的语言。
-  theme:
-    light: 亮色
-    dark: 暗色
-    system: 跟随系统
-  language:
-    zh-CN: 简体中文
-    en-US: English
-  hitokoto:
-    local: 本站投稿
-    types:
-      a: 动画
-      b: 漫画
-      c: 游戏
-      d: 文学
-      e: 原创
-      f: 网络
-      g: 其他
-      h: 影视
-      i: 诗词
-      j: 网易云
-      k: 哲学
-      l: 抖机灵
-  notifications:
-    subscribe: 订阅设置
-    type:
-      like:
-        label: 点赞
-        desc: 有人赞了你的题壁时通知你
-      reply:
-        label: 回复
-        desc: 有人回复了你的题壁时通知你
-      post:
-        label: 关注的人发帖
-        desc: 你关注的人发布新题壁时通知你
-      mail:
-        label: 邮件
-        desc: 收到站内邮件时通知你
-    inbox: 收件箱
-    markAllRead: 全部标为已读
-    markAllReadDone: 已全部标为已读
-    markAllReadHint: 将所有未读通知标记为已读。
+home:
+  joinGroup: "点击链接加入群聊{group}"
+  notLoggedIn: "欢迎回到平渹网！您还没有登录，请{login}或{signup}。"
+  loginLink: 登录
+  signupLink: 注册
+  welcome: "{nickname}，欢迎回到平渹网。"
+  joinGroupName: 【平渹网工作小组】
+common:
+  cancel: 取消
+  delete: 删除
+  back: 返回
+time:
+  justNow: 刚刚
+  minutesAgo: "{n} 分钟前"
+  hoursAgo: "{n} 小时前"
 validation:
-  required: '{label}不能为空'
-  minLength: '{label}至少 {min} 个字符'
-  maxLength: '{label}最多 {max} 个字符'
-  pattern: '{label}格式不正确'
+  required: "{label}不能为空"
+  minLength: "{label}至少 {min} 个字符"
+  maxLength: "{label}最多 {max} 个字符"
+  pattern: "{label}格式不正确"
 field:
   username:
     label: 用户名
@@ -127,158 +59,178 @@ field:
   post:
     title:
       label: 标题
-      placeholder: 标题（可选）
     content:
       label: 内容
-common:
-  cancel: 取消
-  delete: 删除
-  back: 返回
-post:
-  title: 题壁
-  empty: 暂无题壁，成为第一个留壁的人吧
-  loginRequired: '{login}后才能题壁'
-  deleteConfirm: 删除题壁
-  deleteDescription: 此操作不可撤销，题壁将被永久删除。
-  replyTo: 回复：{nickname}
-  quote: '{nickname}：{content}'
-  quoteNameOnly: '{nickname}'
-  compose:
-    placeholder: 写个帖子…
-    submit: 发帖
-  mode:
-    label: 内容类型
-    post:
-      label: 帖子
-      hint: 最多 300 字，纯文本；同步后展示全文。
-      placeholder: 写个帖子…
-      tooLong: 帖子最多 {max} 字。
-      tooLongBytes: 帖子最多 {max} 字节。
-    article:
-      label: 文章
-      hint: 需标题，支持 Markdown；同步后显示为链接卡片。
-      titlePlaceholder: 标题（必填）
-      placeholder: 写正文，支持 Markdown
-      submit: 发布
-    switchToArticle: 改为文章
-  comments: 评论
-  readMore: 展开全文
-  mirrored: 来自 Bluesky
-  mirroredHint: 同步自 TA 的 atproto 账号，赞数只统计本站。
-  notFound: 题壁不存在
-  replyCount: '{n} 条回复'
-  thread:
-    expand: 展开 {n} 条回复
-    collapse: 收起 {n} 条回复
-    continue: 查看后续 {n} 条回复
-  reply:
-    placeholder: 写下你的回复…
-    submit: 回复
-  errors:
-    postFailed: 发布失败，请稍后再试
-time:
-  justNow: 刚刚
-  minutesAgo: '{n} 分钟前'
-  hoursAgo: '{n} 小时前'
-inbox:
-  title: 收件箱
-  empty: 暂无通知
-  read: 已读
-  like: 赞了你的题壁
-  likeActorsSep: 、
-  likeActors: ' 等 {count} 人'
-  reply: 回复了你的题壁
-  post: 发布了新题壁
-  mail: 发来了一封邮件
-mail:
-  compose: 发邮件
-  composeTitle: 写邮件
-  composeDescription: 请使用英文分号 ; 分隔多个邮箱地址。
-  composeAddress: 收件地址：{address}
-  recipients: 收件地址
-  recipientPlaceholder: 请输入邮箱地址，多个地址请使用英文分号 ; 分隔
-  subject: 主题
-  subjectPlaceholder: 请输入邮件主题
-  body: 正文
-  bodyPlaceholder: 写点想说的话…
-  send: 发送
-  sending: 发送中…
-  sent: 邮件已发送
-  sentDone: 已发送
-  sentDescription: 邮件已发送成功。
-  sendFailed: 发送失败，请稍后再试
-  reply: 回信
-  delete: 删除邮件
-  deleteConfirm: 删除邮件
-  deleteDescription: 此操作不可撤销，这封邮件将被永久删除。
-  deleting: 删除中…
-  from: 发件人：
-  receivedAt: 接收时间：
-  noSubject: （无主题）
-  emptyBody: 这封邮件没有正文内容。
-  notFound: 邮件不存在
+error:
+  invalidEmailAddress: 收件地址格式不正确
+  mailRecipientAmbiguous: 收件人大小写冲突，请精确填写站内邮箱地址
+  mailRelayUnavailable: 当前未配置站外 SMTP 发信能力
+  mailSendExternalFailed: 站外邮件发送失败，请稍后再试
+  invalidCredentials: 用户名或密码错误
+  badRequest: 参数错误
+  usernameExists: 用户名已存在
+  usernameReserved: 该用户名已被系统保留，请换一个
+  unauthorized: 未授权
+  tokenExpired: 令牌无效或已过期
+  userNotFound: 用户不存在
+  loginFailed: 登录失败，请稍后再试
+  signupFailed: 注册失败，请稍后再试
+  networkError: 网络错误，请稍后再试
+  postFailed: 发布失败，请稍后再试
+# ── account ──
+auth:
+  login:
+    title: 登录
+    submit: 登录
+    submitting: 登录中…
+    noAccount: 还没有账户？
+    signupLink: 立即注册
+  signup:
+    title: 注册
+    submit: 注册
+    submitting: 注册中…
+    usernameHint: 用户名就是你的个人地址（如 alice.pbhh.net），不区分大小写，注册后不可变更。
+    nicknameHint: 昵称用于页面展示，注册后可在个人资料或设置中修改。
+    hasAccount: 已有账户？
+    loginLink: 立即登录
+profile:
+  title: 个人资料
+  save: 保存
+  saving: 保存中…
+  saved: 已保存
+  uploadAvatar: 上传头像
+  connectGravatar: 连接 Gravatar
+  gravatarConnected: 已连接 Gravatar
 userPage:
   notFound: 用户不存在
   follow: 关注
   unfollow: 取消关注
   following: 关注
   followers: 粉丝
-bind:
-  title: 账号绑定
-  qq: QQ
-  bound: 已绑定
-  currentQQ: 当前绑定 QQ：
-  unbind: 解绑
-  unbindFailed: 解绑失败，请稍后再试
-  invalidCode: 验证码不正确或已过期
-  intro: 点击下方按钮获取绑定验证码，然后将验证码发送给 QQ 机器人即可完成绑定。
-  getCode: 获取验证码
-  requestFailed: 获取验证码失败，请稍后再试
-  codeHint: 请将以下验证码发送给 QQ 机器人：
-  waitingHint: 验证码有效期 10 分钟
-  polling: 等待绑定中…
-  cancel: 取消
+# ── settings ──
+settings:
+  title: 设置
+  tabs:
+    profile: 个人资料
+    appearance: 外观设置
+    bind: 平台绑定
+    atproto: atproto 绑定
+    notifications: 通知设置
+    hitokoto: 一言来源
+  bind:
+    title: 账号绑定
+    intro: 点击下方按钮获取绑定验证码，然后将验证码发送给 QQ 机器人即可完成绑定。
+    qq:
+      label: QQ
+      current: 当前绑定 QQ：
+      bound: 已绑定
+      unbind: 解绑
+      unbindFailed: 解绑失败，请稍后再试
+    code:
+      get: 获取验证码
+      requestFailed: 获取验证码失败，请稍后再试
+      hint: 请将以下验证码发送给 QQ 机器人：
+      waiting: 验证码有效期 10 分钟
+      polling: 等待绑定中…
+      cancel: 取消
+      invalid: 验证码不正确或已过期
+  appearance:
+    theme:
+      title: 外观主题
+      description: 选择界面的明暗模式与整体显示风格。
+      options:
+        light: 亮色
+        dark: 暗色
+        system: 跟随系统
+    language:
+      title: 界面语言
+      description: 选择平台界面使用的语言。
+      options:
+        zh-CN: 简体中文
+        en-US: English
+  hitokoto:
+    local: 本站投稿
+    types:
+      a: 动画
+      b: 漫画
+      c: 游戏
+      d: 文学
+      e: 原创
+      f: 网络
+      g: 其他
+      h: 影视
+      i: 诗词
+      j: 网易云
+      k: 哲学
+      l: 抖机灵
+  notifications:
+    title: 订阅设置
+    types:
+      like:
+        label: 点赞
+        desc: 有人赞了你的题壁时通知你
+      reply:
+        label: 回复
+        desc: 有人回复了你的题壁时通知你
+      post:
+        label: 关注的人发帖
+        desc: 你关注的人发布新题壁时通知你
+      mail:
+        label: 邮件
+        desc: 收到站内邮件时通知你
+    markAllRead: 全部标为已读
+    markAllReadDone: 已全部标为已读
+    markAllReadHint: 将所有未读通知标记为已读。
   atproto:
     title: atproto 绑定
-    bound: 已绑定
-    unbound: 未绑定
-    domainHandle: 你的 pbhh.net handle：
-    domainHandleHint: 把 atproto 里的 handle 改成它，你的主页就会显示在这个域名下。
-    currentHandle: 当前 atproto handle：
-    currentDid: DID：
-    intro: 填入你已有的 atproto handle（例如 alice.bsky.social），授权通过后就能把 <username>.pbhh.net 设成主页地址。
-    syncNote: 绑定后你在 atproto 新发的帖子会同步到这里的题壁，最近 50 条历史帖也会一并回填。
-    replyNote: 但别人在你的帖子下留的回复不会同步过来，别人对你帖子的赞也一样 —— 能同步的只有你自己在 atproto 上的活动。
-    publishLabel: 把这里的题壁和点赞同步发到 atproto
-    publishHint: 关掉后新发的题壁和新的点赞不再发过去，已经发出去的不受影响。取消赞仍然会收回 atproto 上对应的那条记录。
-    syncLikesLabel: 把我在 atproto 点的赞同步进来
-    syncLikesHint: 只管点赞：关掉后你在 atproto 上点的赞不再同步过来（已经同步过来的不受影响）。从 atproto 镜像过来的帖子与它无关。
-    backfillLabel: 同步历史帖
-    backfillHint: 把绑定之前写在这里、还没发到 atproto 的帖补发过去。标题不会跟着过去，回复会补进原来的讨论串。
-    backfill: 立即同步
-    backfillQueued: 已排入 {n} 条，正在陆续发到 atproto。
-    backfillErrored: 另有 {n} 条出错，可以稍后再点一次。
-    backfillParentUnpublished: 还有 {n} 条回复因为父帖不在 atproto 上，永远补不过去。
-    backfillUnusable: 另有 {n} 条正文为空或超过 300 字，atproto 收不下。
-    backfillRemaining: 还有 {n} 条没能同步。
-    backfillNothing: 没有需要同步的帖子。
-    backfillPublishDisabled: 请先打开上面「把这里的题壁和点赞同步发到 atproto」开关。
-    backfillFailed: 同步失败，请稍后再试。
-    publishFailed: 开关没能保存，请稍后再试
-    unbindKeepsPosts: 解绑不会删除你在 atproto 上已经发布的帖子。
-    handleLabel: atproto handle
-    handlePlaceholder: alice.bsky.social
-    handleRequired: 请填写 atproto handle
-    handlePattern: handle 格式不正确，应形如 alice.bsky.social
-    bind: 开始绑定
-    redirectHint: 点击后会跳去你的 PDS 完成授权，然后自动回到本页。
-    unbind: 解绑
-    unbindConfirmTitle: 确认解绑 atproto？
-    unbindConfirmDescription: 如果你已经把自己的 atproto handle 改成了 {handle}，解绑会让它当场失效，atproto 会把你的 handle 打回原样。确定继续？
-    unbindFailed: 解绑失败，请稍后再试
-    loadFailed: 加载绑定状态失败，请稍后再试
-    boundSuccess: 绑定成功。
-    notConfigured: 本站尚未配置 atproto 客户端密钥，绑定功能暂不可用。
+    status:
+      bound: 已绑定
+      unbound: 未绑定
+      loadFailed: 加载绑定状态失败，请稍后再试
+      boundSuccess: 绑定成功。
+      notConfigured: 本站尚未配置 atproto 客户端密钥，绑定功能暂不可用。
+    identity:
+      domainHandle: 你的 pbhh.net handle：
+      domainHandleHint: 把 Bluesky 里的 handle 改成它，你的主页就会显示在这个域名下。
+      currentHandle: 当前 atproto handle：
+      currentDid: DID：
+    bind:
+      action: 开始绑定
+      intro: 填入你已有的 atproto handle（例如 alice.bsky.social），授权通过后就能把 <username>.pbhh.net 设成主页地址。
+      redirectHint: 点击后会跳去你的 PDS 完成授权，然后自动回到本页。
+      handle:
+        label: atproto handle
+        placeholder: alice.bsky.social
+        required: 请填写 atproto handle
+        pattern: handle 格式不正确，应形如 alice.bsky.social
+    sync:
+      note: 绑定后你在 Bluesky 新发的帖子会同步到这里的题壁，最近 50 条历史帖也会一并回填。
+      replyNote: 但别人在你的帖子下留的回复不会同步过来，别人对你帖子的赞也一样 —— 能同步的只有你自己在 Bluesky 上的活动。
+      publish:
+        label: 把这里的题壁和点赞同步发到 Bluesky
+        hint: 关掉后新发的题壁和新的点赞不再发过去，已经发出去的不受影响。取消赞仍然会收回 Bluesky 上对应的那条记录。
+        failed: 开关没能保存，请稍后再试
+      likes:
+        label: 把我在 Bluesky 点的赞同步进来
+        hint: 只管点赞：关掉后你在 Bluesky 上点的赞不再同步过来（已经同步过来的不受影响）。从 Bluesky 镜像过来的帖子与它无关。
+      backfill:
+        label: 同步历史帖
+        hint: 把绑定之前写在这里、还没发到 Bluesky 的帖补发过去。标题不会跟着过去，回复会补进原来的讨论串。
+        action: 立即同步
+        queued: "已排入 {n} 条，正在陆续发到 Bluesky。"
+        errored: "另有 {n} 条出错，可以稍后再点一次。"
+        parentUnpublished: "还有 {n} 条回复因为父帖不在 Bluesky 上，永远补不过去。"
+        unusable: "另有 {n} 条正文为空或超过 300 字，Bluesky 收不下。"
+        remaining: "还有 {n} 条没能同步。"
+        nothing: 没有需要同步的帖子。
+        publishDisabled: 请先打开上面「把这里的题壁和点赞同步发到 Bluesky」开关。
+        failed: 同步失败，请稍后再试。
+    unbind:
+      action: 解绑
+      confirmTitle: 确认解绑 atproto？
+      confirmDescription: "如果你已经把自己的 Bluesky handle 改成了 {handle}，解绑会让它当场失效，Bluesky 会把你的 handle 打回原样。确定继续？"
+      keepsPosts: 解绑不会删除你在 Bluesky 上已经发布的帖子。
+      failed: 解绑失败，请稍后再试
     reasons:
       accessDenied: 你在授权页点了「拒绝」。完成绑定必须先授权。
       authorizeFailed: 连不上你的 PDS，或者填写的 handle 不存在，请检查 handle 是否正确。
@@ -287,22 +239,103 @@ bind:
       handleUnresolved: 授权成功，但没能从你的 PDS 读到 handle。
       didTakenByOther: 这个 atproto 账号已经绑定了本站的另一个用户。
       handleTakenByOther: 这个 handle 已经被本站的另一个用户绑定。
-      unknown: 绑定失败（{reason}）。
+      unknown: "绑定失败（{reason}）。"
+# ── posts ──
+post:
+  title: 题壁
+  empty: 暂无题壁，成为第一个留壁的人吧
+  loginRequired: "{login}后才能题壁"
+  deleteConfirm: 删除题壁
+  deleteDescription: 此操作不可撤销，题壁将被永久删除。
+  replyTo: "回复：{nickname}"
+  quote: "{nickname}：{content}"
+  quoteNameOnly: "{nickname}"
+  compose:
+    typeLabel: 内容类型
+    switchToArticle: 改为文章
+    post:
+      label: 帖子
+      hint: 最多 300 字，纯文本；同步后展示全文。
+      placeholder: 写个帖子…
+      submit: 发帖
+      tooLong: "帖子最多 {max} 字。"
+      tooLongBytes: "帖子最多 {max} 字节。"
+    article:
+      label: 文章
+      hint: 需标题，支持 Markdown；同步后显示为链接卡片。
+      titlePlaceholder: 标题（必填）
+      placeholder: 写正文，支持 Markdown
+      submit: 发布
+    reply:
+      placeholder: 写下你的回复…
+      submit: 回复
+  thread:
+    expand: "展开 {n} 条回复"
+    collapse: "收起 {n} 条回复"
+    continue: "查看后续 {n} 条回复"
+  comments: 评论
+  readMore: 展开全文
+  mirrored: 来自 Bluesky
+  mirroredHint: 同步自 TA 的 Bluesky 账号，赞数只统计本站。
+  notFound: 题壁不存在
+  replyCount: "{n} 条回复"
+# ── inbox & mail ──
+inbox:
+  title: 收件箱
+  empty: 暂无通知
+  read: 已读
+  like: 赞了你的题壁
+  likeActorsSep: 、
+  likeActors: " 等 {count} 人"
+  reply: 回复了你的题壁
+  post: 发布了新题壁
+  mail: 发来了一封邮件
+mail:
+  actions:
+    compose: 发邮件
+    reply: 回信
+    delete: 删除邮件
+  compose:
+    title: 写邮件
+    description: 请使用英文分号 ; 分隔多个邮箱地址。
+    address: "收件地址：{address}"
+    recipients: 收件地址
+    recipientPlaceholder: 请输入邮箱地址，多个地址请使用英文分号 ; 分隔
+    subject: 主题
+    subjectPlaceholder: 请输入邮件主题
+    body: 正文
+    bodyPlaceholder: 写点想说的话…
+    send: 发送
+    sending: 发送中…
+    sent: 邮件已发送
+    sentDone: 已发送
+    sentDescription: 邮件已发送成功。
+    sendFailed: 发送失败，请稍后再试
+  detail:
+    deleteConfirm: 删除邮件
+    deleteDescription: 此操作不可撤销，这封邮件将被永久删除。
+    deleting: 删除中…
+    from: 发件人：
+    receivedAt: 接收时间：
+    noSubject: （无主题）
+    emptyBody: 这封邮件没有正文内容。
+    notFound: 邮件不存在
+# ── rooms ──
 room:
   title: 聊天室
   createPlaceholder: 新建聊天室名称
   create: 创建
   loading: 加载中…
   empty: 还没有聊天室，来创建第一个吧！
-  deleteConfirm: 删除聊天室「{name}」
+  deleteConfirm: "删除聊天室「{name}」"
   deleteDescription: 此操作不可撤销，聊天室及全部消息将被永久删除。
   joined: 加入了房间
   left: 离开了房间
-  online: '{count} 人在线'
-  observers: '{count} 人旁观'
-  unnamed: '房间 #{id}'
+  online: "{count} 人在线"
+  observers: "{count} 人旁观"
+  unnamed: "房间 #{id}"
   messagePlaceholder: 输入消息…
-  loginRequired: '{login}后才能发言'
+  loginRequired: "{login}后才能发言"
   rename: 重命名
   renamePlaceholder: 房间名称
   game:
@@ -314,13 +347,13 @@ room:
       startConfirm: 开始
       selectPlayers: 参与玩家
       timeoutLabel: 每轮限时
-      banner: 飞花令 · 「{keyword}」
-      currentTurn: 轮到 {player}
-      yourTurnHint: 请吟含「{keyword}」的诗句
-      waitingFor: 等待 {player} 出句…
-      poemPlaceholder: 含「{keyword}」的诗句
-      inviteEvent: '{host} 发起了飞花令「{keyword}」邀请'
-      inviteBanner: '{host} 邀请你参加飞花令「{keyword}」'
+      banner: "飞花令 · 「{keyword}」"
+      currentTurn: "轮到 {player}"
+      yourTurnHint: "请吟含「{keyword}」的诗句"
+      waitingFor: "等待 {player} 出句…"
+      poemPlaceholder: "含「{keyword}」的诗句"
+      inviteEvent: "{host} 发起了飞花令「{keyword}」邀请"
+      inviteBanner: "{host} 邀请你参加飞花令「{keyword}」"
       waitingInvites: 等待其他玩家响应…
       accept: 接受
       accepted: 已接受，等待其他人…
@@ -328,30 +361,31 @@ room:
       declined: 已拒绝
       cancelledEvent: 飞花令邀请已取消（参与玩家不足）
       startHint: 输入 !飞花令 <字> 开始游戏，输入 !结束 结束游戏
-      start: 飞花令开始！关键字「{keyword}」，参与者：{players}，先由 {player} 起句
+      start: "飞花令开始！关键字「{keyword}」，参与者：{players}，先由 {player} 起句"
       endCommand: 飞花令已结束
-      endWinner: 飞花令结束！{winner} 获胜！
-      valid: '{username} ✓ → 下一位：{next}'
-      invalid: '{username} ✗（{reason}）出局 → 下一位：{next}'
-      invalidGameOver: '{username} ✗（{reason}）出局，游戏结束！{winner} 获胜！'
+      endWinner: "飞花令结束！{winner} 获胜！"
+      valid: "{username} ✓ → 下一位：{next}"
+      invalid: "{username} ✗（{reason}）出局 → 下一位：{next}"
+      invalidGameOver: "{username} ✗（{reason}）出局，游戏结束！{winner} 获胜！"
       reason:
         timeout: 超时
         noKeyword: 未含关键字
         duplicate: 诗句重复
         invalidPoem: 非真实诗句
       surrender: 投降
-      duplicateEvent: 诗句已重复，请 {username} 继续作答
-      voteEvent: 正在投票：「{content}」是否为真实诗句？
-      voteBanner: 投票：「{content}」是否为真实诗句？（{username} 提交）
+      duplicateEvent: "诗句已重复，请 {username} 继续作答"
+      voteEvent: "正在投票：「{content}」是否为真实诗句？"
+      voteBanner: "投票：「{content}」是否为真实诗句？（{username} 提交）"
       voteYes: 有效
-      voteYesed: 已投有效，等待其他人…
+      votedYes: 已投有效，等待其他人…
       voteNo: 无效
-      voteNoed: 已投无效，等待其他人…
-      voteValid: 投票通过（{yes} 票有效 / {no} 票无效）
-      voteInvalid: 投票否决（{yes} 票有效 / {no} 票无效）
+      votedNo: 已投无效，等待其他人…
+      voteValid: "投票通过（{yes} 票有效 / {no} 票无效）"
+      voteInvalid: "投票否决（{yes} 票有效 / {no} 票无效）"
+# ── hanting ──
 hanting:
   title: 汉听大词库
-  total: 共 {count} 条
+  total: "共 {count} 条"
   notFound: 未找到词语
   emptyTitle: 词库还是空的
   emptyHint: 当前环境还没有导入汉听词条，导入后即可随机出题。
@@ -378,10 +412,10 @@ hanting:
     example: 例句错误
     duplicate: 重复词条
     other: 其他问题
-    loginRequired: '{login}后才能反馈'
+    loginRequired: "{login}后才能反馈"
     loginLink: 登录
     submitted: 已反馈
-    count: '{count} 人反馈'
+    count: "{count} 人反馈"
   flag:
     guzong: 古总
     easterEgg: 彩蛋
@@ -399,7 +433,7 @@ hanting:
     K: 扩展杯
     L: 丽句/元晓/江左玉
     M: 萌进杯
-    N: 脑洞大会
+    "N": 脑洞大会
     O: 肴馔盏
     P: 拼释会
     Q: 启莱杯/千秋梦
@@ -410,20 +444,5 @@ hanting:
     V: 五行法会
     W: 物生行
     X: 夏季联赛
-    Y: 螈汁杯
+    "Y": 螈汁杯
     Z: 祯休会
-error:
-  invalidEmailAddress: 收件地址格式不正确
-  mailRecipientAmbiguous: 收件人大小写冲突，请精确填写站内邮箱地址
-  mailRelayUnavailable: 当前未配置站外 SMTP 发信能力
-  mailSendExternalFailed: 站外邮件发送失败，请稍后再试
-  invalidCredentials: 用户名或密码错误
-  badRequest: 参数错误
-  usernameExists: 用户名已存在
-  usernameReserved: 该用户名已被系统保留，请换一个
-  unauthorized: 未授权
-  tokenExpired: 令牌无效或已过期
-  userNotFound: 用户不存在
-  loginFailed: 登录失败，请稍后再试
-  signupFailed: 注册失败，请稍后再试
-  networkError: 网络错误，请稍后再试

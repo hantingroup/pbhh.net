@@ -281,6 +281,6 @@ export default new Elysia()
     if (result.status === 'publishDisabled')
       return status(409, { message: 'atproto.publishDisabled' })
     if (result.status === 'error')
-      return status(500, { message: 'bind.atproto.backfillFailed' })
+      return status(500, { message: 'settings.atproto.sync.backfill.failed' })
     return result
   })

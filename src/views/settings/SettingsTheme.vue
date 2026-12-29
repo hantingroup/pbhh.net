@@ -25,10 +25,10 @@ watch(currentLocale, (value) => {
     <section class="space-y-4">
       <div class="flex items-center gap-2 text-sm font-medium">
         <Palette class="size-4 text-muted-foreground" />
-        <span>{{ t('settings.appearance.themeTitle') }}</span>
+        <span>{{ t('settings.appearance.theme.title') }}</span>
       </div>
       <p class="text-sm text-muted-foreground">
-        {{ t('settings.appearance.themeDescription') }}
+        {{ t('settings.appearance.theme.description') }}
       </p>
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <button
@@ -41,7 +41,7 @@ watch(currentLocale, (value) => {
           <Sun v-if="mode === 'light'" class="size-6" />
           <Moon v-else-if="mode === 'dark'" class="size-6" />
           <SunMoon v-else class="size-6" />
-          <span class="text-sm font-medium">{{ t(`settings.theme.${mode}`) }}</span>
+          <span class="text-sm font-medium">{{ t(`settings.appearance.theme.options.${mode}`) }}</span>
         </button>
       </div>
     </section>
@@ -49,10 +49,10 @@ watch(currentLocale, (value) => {
     <section class="space-y-4">
       <div class="flex items-center gap-2 text-sm font-medium">
         <Languages class="size-4 text-muted-foreground" />
-        <span>{{ t('settings.appearance.languageTitle') }}</span>
+        <span>{{ t('settings.appearance.language.title') }}</span>
       </div>
       <p class="text-sm text-muted-foreground">
-        {{ t('settings.appearance.languageDescription') }}
+        {{ t('settings.appearance.language.description') }}
       </p>
       <div class="grid gap-3 sm:grid-cols-2">
         <button
@@ -65,7 +65,7 @@ watch(currentLocale, (value) => {
           <div class="flex items-center gap-3">
             <Languages class="size-4 text-muted-foreground" />
             <div>
-              <div class="text-sm font-medium">{{ t(`settings.language.${code}`) }}</div>
+              <div class="text-sm font-medium">{{ t(`settings.appearance.language.options.${code}`) }}</div>
               <div class="text-xs text-muted-foreground">{{ code }}</div>
             </div>
           </div>

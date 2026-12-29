@@ -76,9 +76,9 @@ const HANDLE_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-
 const validateHandle: FieldValidator = (value) => {
   const trimmed = value.trim().toLowerCase()
   if (!trimmed)
-    return t('bind.atproto.handleRequired')
+    return t('settings.atproto.bind.handle.required')
   if (!HANDLE_PATTERN.test(trimmed))
-    return t('bind.atproto.handlePattern')
+    return t('settings.atproto.bind.handle.pattern')
 }
 
 async function loadBinding() {
@@ -87,12 +87,12 @@ async function loadBinding() {
   try {
     const { data, error } = await api.me.bindings.atproto.get()
     if (error || !data)
-      loadError.value = t('bind.atproto.loadFailed')
+      loadError.value = t('settings.atproto.status.loadFailed')
     else
       binding.value = data
   }
   catch {
-    loadError.value = t('bind.atproto.loadFailed')
+    loadError.value = t('settings.atproto.status.loadFailed')
   }
   finally {
     loading.value = false
@@ -106,13 +106,13 @@ function readRedirectResult() {
     return
 
   if (status === 'bound') {
-    notice.value = t('bind.atproto.boundSuccess')
+    notice.value = t('settings.atproto.status.boundSuccess')
   }
   else if (status === 'error') {
     const reason = typeof route.query.reason === 'string' ? route.query.reason : ''
     const key = (KNOWN_REASONS as readonly string[]).includes(reason)
-      ? `bind.atproto.reasons.${reason}`
-      : 'bind.atproto.reasons.unknown'
+      ? `settings.atproto.reasons.${reason}`
+      : 'settings.atproto.reasons.unknown'
     actionError.value = t(key, { reason: reason || 'unknown' })
   }
   // 清掉 query —— 否则刷新会反复弹同一条结果。tab 参数也在其中，所以补回 hash。
@@ -158,12 +158,12 @@ async function unbind() {
   try {
     const { error } = await api.me.bindings.atproto.delete()
     if (error)
-      actionError.value = t('bind.atproto.unbindFailed')
+      actionError.value = t('settings.atproto.unbind.failed')
     else
       await loadBinding()
   }
   catch {
-    actionError.value = t('bind.atproto.unbindFailed')
+    actionError.value = t('settings.atproto.unbind.failed')
   }
   finally {
     unbinding.value = false
@@ -195,7 +195,7 @@ async function saveSwitch(field: 'publishEnabled' | 'syncLikesEnabled', enabled:
   }
   catch {
     binding.value[field] = previous
-    actionError.value = t('bind.atproto.publishFailed')
+    actionError.value = t('settings.atproto.sync.publish.failed')
   }
   finally {
     savingSwitch.value = false
@@ -231,34 +231,34 @@ async function syncHistory() {
     // **必须收窄**：Eden 把 `status(...)` 那几支的 body 也并进了 `data` 的类型，所以
     // 它可能是三种拒绝中的任意一种，直接当成功读会读到 undefined。
     if (data.status === 'publishDisabled') {
-      actionError.value = t('bind.atproto.backfillPublishDisabled')
+      actionError.value = t('settings.atproto.sync.backfill.publishDisabled')
       return
     }
     if (data.status !== 'ok') {
-      actionError.value = t('bind.atproto.backfillFailed')
+      actionError.value = t('settings.atproto.sync.backfill.failed')
       return
     }
 
     const parts: string[] = []
     if (data.queued > 0)
-      parts.push(t('bind.atproto.backfillQueued', { n: data.queued }))
+      parts.push(t('settings.atproto.sync.backfill.queued', { n: data.queued }))
     if (data.failed > 0)
-      parts.push(t('bind.atproto.backfillErrored', { n: data.failed }))
+      parts.push(t('settings.atproto.sync.backfill.errored', { n: data.failed }))
     if (data.skipped.parentUnpublished > 0)
-      parts.push(t('bind.atproto.backfillParentUnpublished', { n: data.skipped.parentUnpublished }))
+      parts.push(t('settings.atproto.sync.backfill.parentUnpublished', { n: data.skipped.parentUnpublished }))
     const unusable = data.skipped.tooLong + data.skipped.emptyText
     if (unusable > 0)
-      parts.push(t('bind.atproto.backfillUnusable', { n: unusable }))
+      parts.push(t('settings.atproto.sync.backfill.unusable', { n: unusable }))
     // 兜底：还剩着没同步的，而上面几条都没认领它（比如 `alreadyPublished` 那一类 ——
     // 它在回填里结构上恒为 0，但真出现了也不能让它没有下文）。
     if (!parts.length && data.remaining > 0)
-      parts.push(t('bind.atproto.backfillRemaining', { n: data.remaining }))
+      parts.push(t('settings.atproto.sync.backfill.remaining', { n: data.remaining }))
     if (!parts.length)
-      parts.push(t('bind.atproto.backfillNothing'))
+      parts.push(t('settings.atproto.sync.backfill.nothing'))
     notice.value = parts.join(' ')
   }
   catch {
-    actionError.value = t('bind.atproto.backfillFailed')
+    actionError.value = t('settings.atproto.sync.backfill.failed')
   }
   finally {
     syncingBackfill.value = false
@@ -270,13 +270,13 @@ async function syncHistory() {
   <Card>
     <CardHeader>
       <CardTitle class="text-base flex items-center justify-between">
-        {{ t('bind.atproto.title') }}
+        {{ t('settings.atproto.title') }}
         <span
           v-if="binding && !loading"
           class="text-xs font-normal"
           :class="binding.did ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground'"
         >
-          {{ binding.did ? t('bind.atproto.bound') : t('bind.atproto.unbound') }}
+          {{ binding.did ? t('settings.atproto.status.bound') : t('settings.atproto.status.unbound') }}
         </span>
       </CardTitle>
     </CardHeader>
@@ -303,25 +303,25 @@ async function syncHistory() {
         <!-- 本站 handle：无论是否绑定都有，由用户名派生 -->
         <div class="space-y-1">
           <p class="text-sm text-muted-foreground">
-            {{ t('bind.atproto.domainHandle') }}<strong class="text-foreground">{{ binding.domainHandle }}</strong>
+            {{ t('settings.atproto.identity.domainHandle') }}<strong class="text-foreground">{{ binding.domainHandle }}</strong>
           </p>
           <p class="text-xs text-muted-foreground">
-            {{ t('bind.atproto.domainHandleHint') }}
+            {{ t('settings.atproto.identity.domainHandleHint') }}
           </p>
         </div>
 
         <template v-if="binding.did">
           <div class="space-y-1">
             <p class="text-sm text-muted-foreground">
-              {{ t('bind.atproto.currentHandle') }}<strong class="text-foreground">{{ binding.handle }}</strong>
+              {{ t('settings.atproto.identity.currentHandle') }}<strong class="text-foreground">{{ binding.handle }}</strong>
             </p>
             <p class="text-xs text-muted-foreground break-all">
-              {{ t('bind.atproto.currentDid') }}{{ binding.did }}
+              {{ t('settings.atproto.identity.currentDid') }}{{ binding.did }}
             </p>
           </div>
 
           <p class="text-xs text-muted-foreground">
-            {{ t('bind.atproto.syncNote') }}
+            {{ t('settings.atproto.sync.note') }}
           </p>
 
           <!--
@@ -332,10 +332,10 @@ async function syncHistory() {
           <div class="flex items-center justify-between gap-4 border-t pt-4">
             <div>
               <p class="text-sm font-medium">
-                {{ t('bind.atproto.publishLabel') }}
+                {{ t('settings.atproto.sync.publish.label') }}
               </p>
               <p class="text-xs text-muted-foreground">
-                {{ t('bind.atproto.publishHint') }}
+                {{ t('settings.atproto.sync.publish.hint') }}
               </p>
             </div>
             <Switch
@@ -348,10 +348,10 @@ async function syncHistory() {
           <div class="flex items-center justify-between gap-4 border-t pt-4">
             <div>
               <p class="text-sm font-medium">
-                {{ t('bind.atproto.syncLikesLabel') }}
+                {{ t('settings.atproto.sync.likes.label') }}
               </p>
               <p class="text-xs text-muted-foreground">
-                {{ t('bind.atproto.syncLikesHint') }}
+                {{ t('settings.atproto.sync.likes.hint') }}
               </p>
             </div>
             <Switch
@@ -368,10 +368,10 @@ async function syncHistory() {
           -->
           <div class="space-y-2 border-t pt-4">
             <p class="text-sm font-medium">
-              {{ t('bind.atproto.backfillLabel') }}
+              {{ t('settings.atproto.sync.backfill.label') }}
             </p>
             <p class="text-xs text-muted-foreground">
-              {{ t('bind.atproto.backfillHint') }}
+              {{ t('settings.atproto.sync.backfill.hint') }}
             </p>
             <Button
               variant="outline"
@@ -380,7 +380,7 @@ async function syncHistory() {
               @click="syncHistory"
             >
               <Spinner v-if="syncingBackfill" data-icon="inline-start" />
-              {{ t('bind.atproto.backfill') }}
+              {{ t('settings.atproto.sync.backfill.action') }}
             </Button>
           </div>
 
@@ -388,21 +388,21 @@ async function syncHistory() {
             <AlertDialogTrigger as-child>
               <Button variant="outline" class="w-full text-destructive hover:text-destructive" :disabled="unbinding">
                 <Spinner v-if="unbinding" data-icon="inline-start" />
-                {{ t('bind.atproto.unbind') }}
+                {{ t('settings.atproto.unbind.action') }}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>{{ t('bind.atproto.unbindConfirmTitle') }}</AlertDialogTitle>
+                <AlertDialogTitle>{{ t('settings.atproto.unbind.confirmTitle') }}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  {{ t('bind.atproto.unbindConfirmDescription', { handle: binding.domainHandle }) }}
+                  {{ t('settings.atproto.unbind.confirmDescription', { handle: binding.domainHandle }) }}
                 </AlertDialogDescription>
                 <!--
                   「解绑不等于删帖」必须写在这里。解绑会清空出站队列，用户很容易
                   反过来理解成「解绑会把我在 Bluesky 上的东西一起收走」。
                 -->
                 <p class="text-sm text-muted-foreground">
-                  {{ t('bind.atproto.unbindKeepsPosts') }}
+                  {{ t('settings.atproto.unbind.keepsPosts') }}
                 </p>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -412,7 +412,7 @@ async function syncHistory() {
                   :disabled="unbinding"
                   @click.prevent="unbind"
                 >
-                  {{ t('bind.atproto.unbind') }}
+                  {{ t('settings.atproto.unbind.action') }}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
@@ -421,7 +421,7 @@ async function syncHistory() {
 
         <template v-else>
           <p class="text-sm text-muted-foreground">
-            {{ t('bind.atproto.intro') }}
+            {{ t('settings.atproto.bind.intro') }}
           </p>
 
           <!--
@@ -429,22 +429,22 @@ async function syncHistory() {
             最容易被误解的地方 —— 事后再解释只会变成工单。
           -->
           <p class="text-xs text-muted-foreground">
-            {{ t('bind.atproto.syncNote') }}
+            {{ t('settings.atproto.sync.note') }}
           </p>
           <p class="text-xs text-muted-foreground">
-            {{ t('bind.atproto.replyNote') }}
+            {{ t('settings.atproto.sync.replyNote') }}
           </p>
 
           <Alert v-if="!binding.configured" variant="destructive">
-            <AlertDescription>{{ t('bind.atproto.notConfigured') }}</AlertDescription>
+            <AlertDescription>{{ t('settings.atproto.status.notConfigured') }}</AlertDescription>
           </Alert>
 
           <Input
             id="atproto-handle"
             v-model:value="handle"
             v-model:error="handleError"
-            :label="t('bind.atproto.handleLabel')"
-            :placeholder="t('bind.atproto.handlePlaceholder')"
+            :label="t('settings.atproto.bind.handle.label')"
+            :placeholder="t('settings.atproto.bind.handle.placeholder')"
             :validate="validateHandle"
             :disabled="!binding.configured"
             autocapitalize="off"
@@ -457,11 +457,11 @@ async function syncHistory() {
             @click="startBind"
           >
             <Spinner v-if="redirecting" data-icon="inline-start" />
-            {{ t('bind.atproto.bind') }}
+            {{ t('settings.atproto.bind.action') }}
           </Button>
 
           <p class="text-xs text-muted-foreground">
-            {{ t('bind.atproto.redirectHint') }}
+            {{ t('settings.atproto.bind.redirectHint') }}
           </p>
         </template>
       </template>

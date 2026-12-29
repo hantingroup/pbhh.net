@@ -26,7 +26,7 @@ watch(notifPrefs, (prefs) => {
   <div v-if="notifPrefs" class="space-y-4">
     <Card>
       <CardHeader>
-        <CardTitle class="text-base">{{ t('settings.notifications.subscribe') }}</CardTitle>
+        <CardTitle class="text-base">{{ t('settings.notifications.title') }}</CardTitle>
       </CardHeader>
       <CardContent class="divide-y">
         <div
@@ -35,8 +35,8 @@ watch(notifPrefs, (prefs) => {
           class="flex items-center justify-between py-3 first:pt-0 last:pb-0"
         >
           <div>
-            <p class="text-sm font-medium">{{ t(`settings.notifications.type.${type}.label`) }}</p>
-            <p class="text-xs text-muted-foreground">{{ t(`settings.notifications.type.${type}.desc`) }}</p>
+            <p class="text-sm font-medium">{{ t(`settings.notifications.types.${type}.label`) }}</p>
+            <p class="text-xs text-muted-foreground">{{ t(`settings.notifications.types.${type}.desc`) }}</p>
           </div>
           <Switch v-model="notifPrefs[type]" />
         </div>

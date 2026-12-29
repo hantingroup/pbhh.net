@@ -54,7 +54,7 @@ async function submit() {
     // 401 的 body 是裸字符串 'Unauthorized'，没有 message 字段。
     const err = error.value
     const key = err && typeof err === 'object' ? err.message : undefined
-    errorMessage.value = key && te(key) ? t(key) : t('mail.sendFailed')
+    errorMessage.value = key && te(key) ? t(key) : t('mail.compose.sendFailed')
     return
   }
 
@@ -75,36 +75,36 @@ async function submit() {
           <MailPlus class="size-5" />
         </div>
         <div>
-          <h1 class="text-xl font-semibold">{{ t('mail.composeTitle') }}</h1>
-          <p class="text-sm text-muted-foreground">{{ t('mail.composeDescription') }}</p>
+          <h1 class="text-xl font-semibold">{{ t('mail.compose.title') }}</h1>
+          <p class="text-sm text-muted-foreground">{{ t('mail.compose.description') }}</p>
         </div>
       </div>
 
       <Input
         id="mail-recipient"
         v-model:value="recipients"
-        :label="t('mail.recipients')"
-        :placeholder="t('mail.recipientPlaceholder')"
+        :label="t('mail.compose.recipients')"
+        :placeholder="t('mail.compose.recipientPlaceholder')"
       />
 
       <p v-if="normalizedRecipients" class="text-xs text-muted-foreground">
-        {{ t('mail.composeAddress', { address: normalizedRecipients }) }}
+        {{ t('mail.compose.address', { address: normalizedRecipients }) }}
       </p>
 
       <Input
         id="mail-subject"
         v-model:value="subject"
-        :label="t('mail.subject')"
-        :placeholder="t('mail.subjectPlaceholder')"
+        :label="t('mail.compose.subject')"
+        :placeholder="t('mail.compose.subjectPlaceholder')"
       />
 
       <div class="space-y-2">
-        <label for="mail-body" class="text-sm font-medium">{{ t('mail.body') }}</label>
+        <label for="mail-body" class="text-sm font-medium">{{ t('mail.compose.body') }}</label>
         <Textarea
           id="mail-body"
           v-model="body"
           class="min-h-40 resize-y"
-          :placeholder="t('mail.bodyPlaceholder')"
+          :placeholder="t('mail.compose.bodyPlaceholder')"
         />
       </div>
 
@@ -112,7 +112,7 @@ async function submit() {
         {{ errorMessage }}
       </p>
       <p v-else-if="sent" class="text-sm text-green-600 dark:text-green-400">
-        {{ t('mail.sentDescription') }}
+        {{ t('mail.compose.sentDescription') }}
       </p>
 
       <div class="flex justify-end gap-2">
@@ -123,7 +123,7 @@ async function submit() {
           <Spinner v-if="sending" data-icon="inline-start" />
           <Check v-else-if="sent" class="size-4" />
           <Send v-else class="size-4" />
-          {{ sending ? t('mail.sending') : sent ? t('mail.sentDone') : t('mail.send') }}
+          {{ sending ? t('mail.compose.sending') : sent ? t('mail.compose.sentDone') : t('mail.compose.send') }}
         </Button>
       </div>
     </div>

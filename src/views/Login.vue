@@ -39,7 +39,7 @@ async function handleSubmit(): Promise<string | void> {
 </script>
 
 <template>
-  <FormPage :title="t('login.title')" :submit="handleSubmit">
+  <FormPage :title="t('auth.login.title')" :submit="handleSubmit">
     <Input
       v-for="field, key in fields"
       :id="key" :key="key" v-bind="field"
@@ -52,15 +52,15 @@ async function handleSubmit(): Promise<string | void> {
     <template #submit="{ loading }">
       <Button type="submit" class="w-full" :disabled="!filled || hasErrors || loading">
         <Spinner v-if="loading" data-icon="inline-start" />
-        {{ loading ? t('login.submitting') : t('login.submit') }}
+        {{ loading ? t('auth.login.submitting') : t('auth.login.submit') }}
       </Button>
     </template>
 
     <template #footer>
       <p class="text-center text-sm text-muted-foreground">
-        {{ t('login.noAccount') }}
+        {{ t('auth.login.noAccount') }}
         <RouterLink to="/signup" class="text-foreground underline underline-offset-4 hover:text-primary">
-          {{ t('login.signupLink') }}
+          {{ t('auth.login.signupLink') }}
         </RouterLink>
       </p>
     </template>

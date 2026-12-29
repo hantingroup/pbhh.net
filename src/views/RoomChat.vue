@@ -900,7 +900,7 @@ onUnmounted(() => {
               </Button>
             </template>
             <span v-else class="text-xs font-medium" :class="voteMyResponse ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground'">
-              {{ voteMyResponse ? t('room.game.fhl.voteYesed') : t('room.game.fhl.voteNoed') }}
+              {{ voteMyResponse ? t('room.game.fhl.votedYes') : t('room.game.fhl.votedNo') }}
             </span>
           </template>
         </div>

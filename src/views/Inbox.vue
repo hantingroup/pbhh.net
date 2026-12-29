@@ -283,7 +283,7 @@ async function navigate(item: DisplayItem) {
               <span v-if="!item.read" class="size-1.5 rounded-full bg-blue-500 shrink-0" />
             </div>
             <p v-if="item.type === 'mail'" class="text-xs text-muted-foreground mt-0.5 truncate">
-              {{ item.emailSubject || t('mail.noSubject') }}
+              {{ item.emailSubject || t('mail.detail.noSubject') }}
             </p>
             <p v-else class="text-xs text-muted-foreground mt-0.5 truncate">{{ item.postContent }}</p>
             <p v-if="item.type === 'mail' && item.emailFromAddress" class="text-xs mt-0.5 truncate">

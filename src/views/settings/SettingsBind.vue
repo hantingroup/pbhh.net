@@ -30,14 +30,14 @@ async function requestCode() {
   try {
     const { data, error: err } = await api.me.bindings.qq.request.post(undefined)
     if (err || !data) {
-      bindError.value = t('bind.requestFailed')
+      bindError.value = t('settings.bind.code.requestFailed')
       return
     }
     bindCode.value = data.code
     startPolling()
   }
   catch {
-    bindError.value = t('bind.requestFailed')
+    bindError.value = t('settings.bind.code.requestFailed')
   }
   finally {
     requesting.value = false
@@ -77,7 +77,7 @@ async function unbind() {
     boundQQ.value = null
   }
   catch {
-    bindError.value = t('bind.unbindFailed')
+    bindError.value = t('settings.bind.qq.unbindFailed')
   }
   finally {
     unbinding.value = false
@@ -89,9 +89,9 @@ async function unbind() {
   <Card>
     <CardHeader>
       <CardTitle class="text-base flex items-center justify-between">
-        {{ t('bind.qq') }}
+        {{ t('settings.bind.qq.label') }}
         <span v-if="boundQQ" class="text-xs font-normal text-green-600 dark:text-green-400">
-          {{ t('bind.bound') }}
+          {{ t('settings.bind.qq.bound') }}
         </span>
       </CardTitle>
     </CardHeader>
@@ -102,40 +102,40 @@ async function unbind() {
 
       <template v-if="boundQQ">
         <p class="text-sm text-muted-foreground">
-          {{ t('bind.currentQQ') }}<strong>{{ boundQQ }}</strong>
+          {{ t('settings.bind.qq.current') }}<strong>{{ boundQQ }}</strong>
         </p>
         <Button variant="outline" class="w-full" :disabled="unbinding" @click="unbind">
           <Spinner v-if="unbinding" data-icon="inline-start" />
-          {{ t('bind.unbind') }}
+          {{ t('settings.bind.qq.unbind') }}
         </Button>
       </template>
 
       <template v-else-if="!bindCode">
         <p class="text-sm text-muted-foreground">
-          {{ t('bind.intro') }}
+          {{ t('settings.bind.intro') }}
         </p>
         <Button class="w-full" :disabled="requesting" @click="requestCode">
           <Spinner v-if="requesting" data-icon="inline-start" />
-          {{ t('bind.getCode') }}
+          {{ t('settings.bind.code.get') }}
         </Button>
       </template>
 
       <template v-else>
         <p class="text-sm text-muted-foreground">
-          {{ t('bind.codeHint') }}
+          {{ t('settings.bind.code.hint') }}
         </p>
         <div class="rounded-md bg-muted px-4 py-3 text-center">
           <span class="text-2xl font-mono font-bold tracking-widest">{{ bindCode }}</span>
         </div>
         <p class="text-xs text-muted-foreground text-center">
-          {{ t('bind.waitingHint') }}
+          {{ t('settings.bind.code.waiting') }}
         </p>
         <div class="flex items-center justify-center gap-2 text-xs text-muted-foreground">
           <Spinner class="size-3" />
-          {{ t('bind.polling') }}
+          {{ t('settings.bind.code.polling') }}
         </div>
         <Button variant="outline" class="w-full" @click="cancelBind">
-          {{ t('bind.cancel') }}
+          {{ t('settings.bind.code.cancel') }}
         </Button>
       </template>
     </CardContent>

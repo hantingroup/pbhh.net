@@ -35,9 +35,9 @@ function validateConfirmPassword(value: string) {
 
 function getFieldHint(key: string) {
   if (key === 'username')
-    return t('signup.usernameHint')
+    return t('auth.signup.usernameHint')
   if (key === 'nickname')
-    return t('signup.nicknameHint')
+    return t('auth.signup.nicknameHint')
 }
 
 async function handleSubmit(): Promise<string | void> {
@@ -59,7 +59,7 @@ async function handleSubmit(): Promise<string | void> {
 </script>
 
 <template>
-  <FormPage :title="t('signup.title')" :submit="handleSubmit">
+  <FormPage :title="t('auth.signup.title')" :submit="handleSubmit">
     <Input
       v-for="field, key in fields"
       :id="key" :key="key" v-bind="field"
@@ -98,15 +98,15 @@ async function handleSubmit(): Promise<string | void> {
     <template #submit="{ loading }">
       <Button type="submit" class="w-full" :disabled="!filled || hasErrors || loading">
         <Spinner v-if="loading" data-icon="inline-start" />
-        {{ loading ? t('signup.submitting') : t('signup.submit') }}
+        {{ loading ? t('auth.signup.submitting') : t('auth.signup.submit') }}
       </Button>
     </template>
 
     <template #footer>
       <p class="text-center text-sm text-muted-foreground">
-        {{ t('signup.hasAccount') }}
+        {{ t('auth.signup.hasAccount') }}
         <RouterLink to="/login" class="text-foreground underline underline-offset-4 hover:text-primary">
-          {{ t('signup.loginLink') }}
+          {{ t('auth.signup.loginLink') }}
         </RouterLink>
       </p>
     </template>

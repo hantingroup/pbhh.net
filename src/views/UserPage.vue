@@ -105,7 +105,7 @@ watch(pageUsername, load)
           @click="router.push({ path: '/mail/compose', query: { to: `${profile.username}@pbhh.net` } })"
         >
           <Mail class="size-4" />
-          {{ t('mail.compose') }}
+          {{ t('mail.actions.compose') }}
         </Button>
       </div>
     </div>

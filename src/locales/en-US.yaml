@@ -1,13 +1,6 @@
+# ── base ──
 brand:
   name: Pinghong
-home:
-  joinGroup: Click the link to join the group chat {group}
-  notLoggedIn: >-
-    Welcome back to Pinghong! You are not logged in yet. Please {login} or
-    {signup}.
-  loginLink: Log in
-  signupLink: Sign up
-  welcome: Welcome back, {nickname}.
 nav:
   profile: Profile
   inbox: Inbox
@@ -16,97 +9,30 @@ nav:
   post: Posts
   rooms: Chat Rooms
   hanting: Hanting
-login:
-  title: Log In
-  submit: Log In
-  submitting: Logging in...
-  noAccount: Don't have an account?
-  signupLink: Sign up now
-signup:
-  title: Sign Up
-  submit: Sign Up
-  submitting: Signing up...
-  usernameHint: >-
-    Your username is your personal address (e.g. alice.pbhh.net). It is
-    case-insensitive and cannot be changed after registration.
-  nicknameHint: >-
-    Your nickname is used for display and can be changed later in your profile
-    or settings.
-  hasAccount: Already have an account?
-  loginLink: Log in now
-profile:
-  title: Profile
-  save: Save
-  saving: Saving...
-  saved: Saved
-  uploadAvatar: Upload Avatar
-  connectGravatar: Connect Gravatar
-  gravatarConnected: Gravatar connected
-settings:
-  title: Settings
-  tabs:
-    profile: Profile
-    appearance: Appearance
-    bind: Account Linking
-    atproto: atproto
-    notifications: Notifications
-    hitokoto: Hitokoto Source
-  appearance:
-    themeTitle: Theme
-    languageTitle: Language
-    themeDescription: Choose the visual theme used by the interface.
-    languageDescription: Choose the language used across the interface.
-  theme:
-    light: Light
-    dark: Dark
-    system: Follow system
-  language:
-    zh-CN: 简体中文
-    en-US: English
-  hitokoto:
-    local: Local submissions
-    types:
-      a: Animation
-      b: Comics
-      c: Games
-      d: Literature
-      e: Original
-      f: Internet
-      g: Other
-      h: Film and TV
-      i: Poetry
-      j: NetEase Music
-      k: Philosophy
-      l: Humor
-  notifications:
-    subscribe: Subscription settings
-    type:
-      like:
-        label: Likes
-        desc: Notify you when someone likes your post
-      reply:
-        label: Replies
-        desc: Notify you when someone replies to your post
-      post:
-        label: New posts from followed users
-        desc: Notify you when someone you follow publishes a new post
-      mail:
-        label: Mail
-        desc: Notify you when you receive an internal mail
-    inbox: Inbox
-    markAllRead: Mark all as read
-    markAllReadDone: Marked all as read
-    markAllReadHint: Mark all unread notifications as read.
+home:
+  joinGroup: "Click the link to join the group chat {group}"
+  notLoggedIn: "Welcome back to Pinghong! You are not logged in yet. Please {login} or {signup}."
+  loginLink: Log in
+  signupLink: Sign up
+  welcome: "Welcome back, {nickname}."
+common:
+  cancel: Cancel
+  delete: Delete
+  back: Back
+time:
+  justNow: just now
+  minutesAgo: "{n} minutes ago"
+  hoursAgo: "{n} hours ago"
 validation:
-  required: '{label} cannot be empty'
-  minLength: '{label} must be at least {min} characters'
-  maxLength: '{label} must be at most {max} characters'
-  pattern: '{label} has an invalid format'
+  required: "{label} cannot be empty"
+  minLength: "{label} must be at least {min} characters"
+  maxLength: "{label} must be at most {max} characters"
+  pattern: "{label} has an invalid format"
 field:
   username:
     label: Username
     placeholder: Enter your username
-    pattern: Username can only contain letters, numbers or hyphens
+    pattern: "Username can only contain letters, numbers or hyphens"
   nickname:
     label: Nickname
     placeholder: Enter your nickname
@@ -132,266 +58,333 @@ field:
   post:
     title:
       label: Title
-      placeholder: Title (optional)
     content:
       label: Content
-common:
-  cancel: Cancel
-  delete: Delete
-  back: Back
-post:
-  title: Posts
-  empty: No posts yet. Be the first to write one.
-  loginRequired: You need to {login} before posting
-  deleteConfirm: Delete Post
-  deleteDescription: This action cannot be undone. The post will be permanently deleted.
-  replyTo: 'Reply to: {nickname}'
-  quote: '{nickname}: {content}'
-  quoteNameOnly: '{nickname}'
-  compose:
-    placeholder: Write a post...
-    submit: Post
-  mode:
-    label: Content type
-    post:
-      label: Post
-      hint: Up to 300 characters of plain text; synced in full.
-      placeholder: Write a post...
-      tooLong: Posts allow at most {max} characters.
-      tooLongBytes: Posts allow at most {max} bytes.
-    article:
-      label: Article
-      hint: Needs a title, supports Markdown; synced as a link card.
-      titlePlaceholder: Title (required)
-      placeholder: Write the body in Markdown
-      submit: Publish
-    switchToArticle: Switch to article
-  comments: Comments
-  readMore: Read more
-  mirrored: From Bluesky
-  mirroredHint: Synced from their atproto account. Likes count this site only.
-  notFound: Post not found
-  replyCount: '{n} replies'
-  thread:
-    expand: Show {n} replies
-    collapse: Hide {n} replies
-    continue: View {n} more replies
-  reply:
-    placeholder: Write your reply...
-    submit: Reply
-  errors:
-    postFailed: Failed to publish. Please try again later.
-time:
-  justNow: just now
-  minutesAgo: '{n} minutes ago'
-  hoursAgo: '{n} hours ago'
-inbox:
-  title: Inbox
-  empty: No notifications yet
-  read: Read
-  like: liked your post
-  likeActorsSep: ', '
-  likeActors: ' and {count} others'
-  reply: replied to your post
-  post: published a new post
-  mail: sent you an email
-mail:
-  compose: Send email
-  composeTitle: Compose email
-  composeDescription: Please use the semicolon ; to separate multiple email addresses.
-  composeAddress: 'Recipient: {address}'
-  recipients: Recipients
-  recipientPlaceholder: Enter email addresses separated by semicolons
-  subject: Subject
-  subjectPlaceholder: Enter the email subject
-  body: Message
-  bodyPlaceholder: Write something...
-  send: Send
-  sending: Sending...
-  sent: Email sent
-  sentDone: Sent
-  sentDescription: The email was sent successfully.
-  sendFailed: Failed to send email. Please try again later.
-  reply: Reply
-  delete: Delete email
-  deleteConfirm: Delete email
-  deleteDescription: This action cannot be undone. This email will be permanently deleted.
-  deleting: Deleting...
-  from: 'From: '
-  receivedAt: 'Received: '
-  noSubject: (No subject)
-  emptyBody: This email has no body content.
-  notFound: Email not found
+error:
+  invalidEmailAddress: Invalid recipient email address
+  mailRecipientAmbiguous: Recipient casing is ambiguous. Please use the exact internal email address.
+  mailRelayUnavailable: Outbound SMTP is not configured for external email
+  mailSendExternalFailed: Failed to send the external email. Please try again later.
+  invalidCredentials: Incorrect username or password
+  badRequest: Invalid request
+  usernameExists: Username already exists
+  usernameReserved: "That username is reserved by the system, please pick another"
+  unauthorized: Unauthorized
+  tokenExpired: Token is invalid or expired
+  userNotFound: User not found
+  loginFailed: Login failed. Please try again later.
+  signupFailed: Signup failed. Please try again later.
+  networkError: Network error. Please try again later.
+  postFailed: Failed to publish. Please try again later.
+# ── account ──
+auth:
+  login:
+    title: Log In
+    submit: Log In
+    submitting: "Logging in..."
+    noAccount: "Don't have an account?"
+    signupLink: Sign up now
+  signup:
+    title: Sign Up
+    submit: Sign Up
+    submitting: "Signing up..."
+    usernameHint: Your username is your personal address (e.g. alice.pbhh.net). It is case-insensitive and cannot be changed after registration.
+    nicknameHint: Your nickname is used for display and can be changed later in your profile or settings.
+    hasAccount: Already have an account?
+    loginLink: Log in now
+profile:
+  title: Profile
+  save: Save
+  saving: "Saving..."
+  saved: Saved
+  uploadAvatar: Upload Avatar
+  connectGravatar: Connect Gravatar
+  gravatarConnected: Gravatar connected
 userPage:
   notFound: User not found
   follow: Follow
   unfollow: Unfollow
   following: Following
   followers: Followers
-bind:
-  title: Account Linking
-  qq: QQ
-  bound: Linked
-  currentQQ: 'Currently linked QQ:'
-  unbind: Unlink
-  unbindFailed: Failed to unlink. Please try again later.
-  invalidCode: The verification code is incorrect or has expired
-  intro: >-
-    Click the button below to get a verification code, then send it to the QQ
-    bot to complete account linking.
-  getCode: Get code
-  requestFailed: Failed to get code. Please try again later.
-  codeHint: 'Send the following verification code to the QQ bot:'
-  waitingHint: The code is valid for 10 minutes
-  polling: Waiting for linking...
-  cancel: Cancel
+# ── settings ──
+settings:
+  title: Settings
+  tabs:
+    profile: Profile
+    appearance: Appearance
+    bind: Account Linking
+    atproto: atproto
+    notifications: Notifications
+    hitokoto: Hitokoto Source
+  bind:
+    title: Account Linking
+    intro: "Click the button below to get a verification code, then send it to the QQ bot to complete account linking."
+    qq:
+      label: QQ
+      current: "Currently linked QQ:"
+      bound: Linked
+      unbind: Unlink
+      unbindFailed: Failed to unlink. Please try again later.
+    code:
+      get: Get code
+      requestFailed: Failed to get code. Please try again later.
+      hint: "Send the following verification code to the QQ bot:"
+      waiting: The code is valid for 10 minutes
+      polling: "Waiting for linking..."
+      cancel: Cancel
+      invalid: The verification code is incorrect or has expired
+  appearance:
+    theme:
+      title: Theme
+      description: Choose the visual theme used by the interface.
+      options:
+        light: Light
+        dark: Dark
+        system: Follow system
+    language:
+      title: Language
+      description: Choose the language used across the interface.
+      options:
+        zh-CN: 简体中文
+        en-US: English
+  hitokoto:
+    local: Local submissions
+    types:
+      a: Animation
+      b: Comics
+      c: Games
+      d: Literature
+      e: Original
+      f: Internet
+      g: Other
+      h: Film and TV
+      i: Poetry
+      j: NetEase Music
+      k: Philosophy
+      l: Humor
+  notifications:
+    title: Subscription settings
+    types:
+      like:
+        label: Likes
+        desc: Notify you when someone likes your post
+      reply:
+        label: Replies
+        desc: Notify you when someone replies to your post
+      post:
+        label: New posts from followed users
+        desc: Notify you when someone you follow publishes a new post
+      mail:
+        label: Mail
+        desc: Notify you when you receive an internal mail
+    markAllRead: Mark all as read
+    markAllReadDone: Marked all as read
+    markAllReadHint: Mark all unread notifications as read.
   atproto:
     title: atproto linking
-    bound: Linked
-    unbound: Not linked
-    domainHandle: 'Your pbhh.net handle: '
-    domainHandleHint: >-
-      Point your atproto handle here and your profile will live under this domain.
-    currentHandle: 'Current atproto handle:'
-    currentDid: 'DID:'
-    intro: >-
-      Enter the atproto handle you already have (for example alice.bsky.social).
-      Once authorized you can set <username>.pbhh.net as your profile address.
-    syncNote: >-
-      Posts you publish on atproto after linking show up in the wall here, along
-      with your 50 most recent existing posts.
-    replyNote: >-
-      Replies other people leave on your posts are not synced, and neither are
-      their likes — only your own activity on atproto comes across.
-    publishLabel: Publish my posts and likes here to atproto
-    publishHint: >-
-      When off, new posts and new likes stop going to atproto. Things already
-      published are not affected. Unliking still retracts the matching record
-      on atproto.
-    syncLikesLabel: Sync the likes I make on atproto
-    syncLikesHint: >-
-      Covers likes only — when off, likes you make on atproto stop coming here
-      (ones already synced are unaffected). Posts mirrored from atproto are
-      not affected by this switch.
-    backfillLabel: Sync existing posts
-    backfillHint: >-
-      Publishes posts you wrote here before linking, which never made it to
-      atproto. Titles do not travel with them; replies are added to their
-      original thread.
-    backfill: Sync now
-    backfillQueued: '{n} queued and on their way to atproto.'
-    backfillErrored: '{n} failed — you can try again later.'
-    backfillParentUnpublished: >-
-      {n} replies can never be synced, because their parent post is not on
-      atproto.
-    backfillUnusable: >-
-      {n} have empty or over-300-character text, which atproto will not accept.
-    backfillRemaining: '{n} could not be synced.'
-    backfillNothing: Nothing to sync.
-    backfillPublishDisabled: >-
-      Turn on "Publish my posts and likes here to atproto" above first.
-    backfillFailed: Sync failed. Please try again later.
-    publishFailed: The setting could not be saved. Please try again later.
-    unbindKeepsPosts: >-
-      Unlinking does not delete posts you have already published to atproto.
-    handleLabel: atproto handle
-    handlePlaceholder: alice.bsky.social
-    handleRequired: Please enter your atproto handle
-    handlePattern: Invalid handle format. Expected something like alice.bsky.social
-    bind: Start linking
-    redirectHint: You will be sent to your PDS to authorize, then returned to this page.
-    unbind: Unlink
-    unbindConfirmTitle: Unlink atproto?
-    unbindConfirmDescription: >-
-      If you have already changed your atproto handle to {handle}, unlinking will
-      break it immediately and atproto will revert your handle. Continue?
-    unbindFailed: Failed to unlink. Please try again later.
-    loadFailed: Failed to load linking status. Please try again later.
-    boundSuccess: Linked successfully.
-    notConfigured: This site has no atproto client key configured, so linking is unavailable.
+    status:
+      bound: Linked
+      unbound: Not linked
+      loadFailed: Failed to load linking status. Please try again later.
+      boundSuccess: Linked successfully.
+      notConfigured: "This site has no atproto client key configured, so linking is unavailable."
+    identity:
+      domainHandle: "Your pbhh.net handle: "
+      domainHandleHint: Point your Bluesky handle here and your profile will live under this domain.
+      currentHandle: "Current atproto handle:"
+      currentDid: "DID:"
+    bind:
+      action: Start linking
+      intro: Enter the atproto handle you already have (for example alice.bsky.social). Once authorized you can set <username>.pbhh.net as your profile address.
+      redirectHint: "You will be sent to your PDS to authorize, then returned to this page."
+      handle:
+        label: atproto handle
+        placeholder: alice.bsky.social
+        required: Please enter your atproto handle
+        pattern: Invalid handle format. Expected something like alice.bsky.social
+    sync:
+      note: "Posts you publish on Bluesky after linking show up in the wall here, along with your 50 most recent existing posts."
+      replyNote: "Replies other people leave on your posts are not synced, and neither are their likes — only your own activity on Bluesky comes across."
+      publish:
+        label: Publish my posts and likes here to Bluesky
+        hint: "When off, new posts and new likes stop going to Bluesky. Things already published are not affected. Unliking still retracts the matching record on Bluesky."
+        failed: The setting could not be saved. Please try again later.
+      likes:
+        label: Sync the likes I make on Bluesky
+        hint: "Covers likes only — when off, likes you make on Bluesky stop coming here (ones already synced are unaffected). Posts mirrored from Bluesky are not affected by this switch."
+      backfill:
+        label: Sync existing posts
+        hint: "Publishes posts you wrote here before linking, which never made it to Bluesky. Titles do not travel with them; replies are added to their original thread."
+        action: Sync now
+        queued: "{n} queued and on their way to Bluesky."
+        errored: "{n} failed — you can try again later."
+        parentUnpublished: "{n} replies can never be synced, because their parent post is not on Bluesky."
+        unusable: "{n} have empty or over-300-character text, which Bluesky will not accept."
+        remaining: "{n} could not be synced."
+        nothing: Nothing to sync.
+        publishDisabled: "Turn on \"Publish my posts and likes here to Bluesky\" above first."
+        failed: Sync failed. Please try again later.
+    unbind:
+      action: Unlink
+      confirmTitle: Unlink atproto?
+      confirmDescription: "If you have already changed your Bluesky handle to {handle}, unlinking will break it immediately and Bluesky will revert your handle. Continue?"
+      keepsPosts: Unlinking does not delete posts you have already published to Bluesky.
+      failed: Failed to unlink. Please try again later.
     reasons:
       accessDenied: You chose Deny on the authorization page. Authorization is required to link.
-      authorizeFailed: >-
-        Could not reach your PDS, or the handle you entered does not exist.
-        Please check the handle.
+      authorizeFailed: "Could not reach your PDS, or the handle you entered does not exist. Please check the handle."
       callbackFailed: Failed to process the authorization callback. Please try again.
-      stateExpired: >-
-        This authorization has expired (the service may have restarted in the
-        meantime). Please start linking again.
-      handleUnresolved: Authorization succeeded, but no handle could be read from your PDS.
+      stateExpired: This authorization has expired (the service may have restarted in the meantime). Please start linking again.
+      handleUnresolved: "Authorization succeeded, but no handle could be read from your PDS."
       didTakenByOther: That atproto account is already linked to another user on this site.
       handleTakenByOther: That handle is already linked by another user on this site.
-      unknown: Linking failed ({reason}).
+      unknown: "Linking failed ({reason})."
+# ── posts ──
+post:
+  title: Posts
+  empty: No posts yet. Be the first to write one.
+  loginRequired: "You need to {login} before posting"
+  deleteConfirm: Delete Post
+  deleteDescription: This action cannot be undone. The post will be permanently deleted.
+  replyTo: "Reply to: {nickname}"
+  quote: "{nickname}: {content}"
+  quoteNameOnly: "{nickname}"
+  compose:
+    typeLabel: Content type
+    switchToArticle: Switch to article
+    post:
+      label: Post
+      hint: Up to 300 characters of plain text; synced in full.
+      placeholder: "Write a post..."
+      submit: Post
+      tooLong: "Posts allow at most {max} characters."
+      tooLongBytes: "Posts allow at most {max} bytes."
+    article:
+      label: Article
+      hint: "Needs a title, supports Markdown; synced as a link card."
+      titlePlaceholder: Title (required)
+      placeholder: Write the body in Markdown
+      submit: Publish
+    reply:
+      placeholder: "Write your reply..."
+      submit: Reply
+  thread:
+    expand: "Show {n} replies"
+    collapse: "Hide {n} replies"
+    continue: "View {n} more replies"
+  comments: Comments
+  readMore: Read more
+  mirrored: From Bluesky
+  mirroredHint: Synced from their Bluesky account. Likes count this site only.
+  notFound: Post not found
+  replyCount: "{n} replies"
+# ── inbox & mail ──
+inbox:
+  title: Inbox
+  empty: No notifications yet
+  read: Read
+  like: liked your post
+  likeActorsSep: ", "
+  likeActors: " and {count} others"
+  reply: replied to your post
+  post: published a new post
+  mail: sent you an email
+mail:
+  actions:
+    compose: Send email
+    reply: Reply
+    delete: Delete email
+  compose:
+    title: Compose email
+    description: Please use the semicolon ; to separate multiple email addresses.
+    address: "Recipient: {address}"
+    recipients: Recipients
+    recipientPlaceholder: Enter email addresses separated by semicolons
+    subject: Subject
+    subjectPlaceholder: Enter the email subject
+    body: Message
+    bodyPlaceholder: "Write something..."
+    send: Send
+    sending: "Sending..."
+    sent: Email sent
+    sentDone: Sent
+    sentDescription: The email was sent successfully.
+    sendFailed: Failed to send email. Please try again later.
+  detail:
+    deleteConfirm: Delete email
+    deleteDescription: This action cannot be undone. This email will be permanently deleted.
+    deleting: "Deleting..."
+    from: "From: "
+    receivedAt: "Received: "
+    noSubject: (No subject)
+    emptyBody: This email has no body content.
+    notFound: Email not found
+# ── rooms ──
 room:
   title: Chat Rooms
   createPlaceholder: New room name
   create: Create
-  loading: Loading...
+  loading: "Loading..."
   empty: No chat rooms yet. Create the first one.
-  deleteConfirm: Delete room "{name}"
-  deleteDescription: >-
-    This action cannot be undone. The room and all messages will be permanently
-    deleted.
+  deleteConfirm: "Delete room \"{name}\""
+  deleteDescription: This action cannot be undone. The room and all messages will be permanently deleted.
   joined: joined the room
   left: left the room
-  online: '{count} online'
-  observers: '{count} observing'
-  unnamed: 'Room #{id}'
-  messagePlaceholder: Type a message...
-  loginRequired: You need to {login} before sending messages
+  online: "{count} online"
+  observers: "{count} observing"
+  unnamed: "Room #{id}"
+  messagePlaceholder: "Type a message..."
+  loginRequired: "You need to {login} before sending messages"
   rename: Rename
   renamePlaceholder: Room name
   game:
     fhl:
       btnStart: Feihualing
       btnEnd: End Game
-      startPanelHint: >-
-        Enter a keyword and all online players will take turns reciting lines of
-        poetry containing it
-      keywordPlaceholder: 'Keyword (for example: 花)'
+      startPanelHint: Enter a keyword and all online players will take turns reciting lines of poetry containing it
+      keywordPlaceholder: "Keyword (for example: 花)"
       startConfirm: Start
       selectPlayers: Players
       timeoutLabel: Time per turn
-      banner: Feihualing · "{keyword}"
-      currentTurn: '{player}''s turn'
-      yourTurnHint: Please recite a line containing "{keyword}"
-      waitingFor: Waiting for {player}...
-      poemPlaceholder: A line containing "{keyword}"
-      inviteEvent: '{host} started a Feihualing invitation for "{keyword}"'
-      inviteBanner: '{host} invited you to Feihualing "{keyword}"'
-      waitingInvites: Waiting for other players to respond...
+      banner: "Feihualing · \"{keyword}\""
+      currentTurn: "{player}'s turn"
+      yourTurnHint: "Please recite a line containing \"{keyword}\""
+      waitingFor: "Waiting for {player}..."
+      poemPlaceholder: "A line containing \"{keyword}\""
+      inviteEvent: "{host} started a Feihualing invitation for \"{keyword}\""
+      inviteBanner: "{host} invited you to Feihualing \"{keyword}\""
+      waitingInvites: "Waiting for other players to respond..."
       accept: Accept
-      accepted: Accepted, waiting for others...
+      accepted: "Accepted, waiting for others..."
       decline: Decline
       declined: Declined
       cancelledEvent: Feihualing invitation canceled (not enough players)
-      startHint: Type !飞花令 <word> to start, and !结束 to end the game
-      start: >-
-        Feihualing started. Keyword "{keyword}", players: {players}, {player}
-        goes first
+      startHint: "Type !飞花令 <word> to start, and !结束 to end the game"
+      start: "Feihualing started. Keyword \"{keyword}\", players: {players}, {player} goes first"
       endCommand: Feihualing has ended
-      endWinner: Feihualing ended. {winner} wins!
-      valid: '{username} ✓ -> next: {next}'
-      invalid: '{username} ✗ ({reason}) eliminated -> next: {next}'
-      invalidGameOver: '{username} ✗ ({reason}) eliminated, game over. {winner} wins!'
+      endWinner: "Feihualing ended. {winner} wins!"
+      valid: "{username} ✓ -> next: {next}"
+      invalid: "{username} ✗ ({reason}) eliminated -> next: {next}"
+      invalidGameOver: "{username} ✗ ({reason}) eliminated, game over. {winner} wins!"
       reason:
         timeout: Timeout
         noKeyword: Missing keyword
         duplicate: Duplicate line
         invalidPoem: Not a real poem line
       surrender: Surrender
-      duplicateEvent: The line was already used. Please continue, {username}
-      voteEvent: 'Voting: is "{content}" a real poem line?'
-      voteBanner: 'Vote: is "{content}" a real poem line? ({username} submitted it)'
+      duplicateEvent: "The line was already used. Please continue, {username}"
+      voteEvent: "Voting: is \"{content}\" a real poem line?"
+      voteBanner: "Vote: is \"{content}\" a real poem line? ({username} submitted it)"
       voteYes: Valid
-      voteYesed: Marked valid, waiting for others...
+      votedYes: "Marked valid, waiting for others..."
       voteNo: Invalid
-      voteNoed: Marked invalid, waiting for others...
-      voteValid: Vote passed ({yes} valid / {no} invalid)
-      voteInvalid: Vote rejected ({yes} valid / {no} invalid)
+      votedNo: "Marked invalid, waiting for others..."
+      voteValid: "Vote passed ({yes} valid / {no} invalid)"
+      voteInvalid: "Vote rejected ({yes} valid / {no} invalid)"
+# ── hanting ──
 hanting:
   title: Hanting Dictionary
-  total: '{count} entries'
+  total: "{count} entries"
   notFound: Word not found
   emptyTitle: The dictionary is still empty
   emptyHint: No Hanting entries have been imported into this environment yet.
@@ -408,10 +401,10 @@ hanting:
     example: Wrong example
     duplicate: Duplicate entry
     other: Other issue
-    loginRequired: '{login} to submit feedback'
+    loginRequired: "{login} to submit feedback"
     loginLink: Log in
     submitted: Submitted
-    count: '{count} reported'
+    count: "{count} reported"
   filter:
     flag: Type
     flagAll: All
@@ -422,18 +415,3 @@ hanting:
     levelAll: All
     competition: Competition
     competitionAll: All
-error:
-  invalidEmailAddress: Invalid recipient email address
-  mailRecipientAmbiguous: Recipient casing is ambiguous. Please use the exact internal email address.
-  mailRelayUnavailable: Outbound SMTP is not configured for external email
-  mailSendExternalFailed: Failed to send the external email. Please try again later.
-  invalidCredentials: Incorrect username or password
-  badRequest: Invalid request
-  usernameExists: Username already exists
-  usernameReserved: That username is reserved by the system, please pick another
-  unauthorized: Unauthorized
-  tokenExpired: Token is invalid or expired
-  userNotFound: User not found
-  loginFailed: Login failed. Please try again later.
-  signupFailed: Signup failed. Please try again later.
-  networkError: Network error. Please try again later.
