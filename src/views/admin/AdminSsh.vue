@@ -4,6 +4,7 @@ import { Terminal } from '@xterm/xterm'
 import { computed, nextTick, onActivated, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { Button } from '@/components/ui/button'
+import { API_BASE } from '@/lib/api'
 import '@xterm/xterm/css/xterm.css'
 
 const route = useRoute()
@@ -37,8 +38,9 @@ function connect() {
   if (!terminal)
     return
   socket?.close()
-  const url = new URL('/api/admin/ssh', window.location.href)
-  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
+  // 用 API 源而不是页面源的 /api：pbhh.net 的 nginx /api 块没转发 Upgrade 头，
+  // api.pbhh.net 才有（和 AdminBackend 的 /admin/ws 走同一条路）。
+  const url = new URL(`${API_BASE.replace(/^http/, 'ws')}/admin/ssh`)
   status.value = 'connecting'
 
   const ws = new WebSocket(url)
