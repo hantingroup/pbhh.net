@@ -27,6 +27,7 @@ const POLL_INTERVAL_MS = 1000
 const status = ref<StudioStatus | null>(null)
 const error = ref('')
 const showStudio = ref(false)
+const frameLoaded = ref(false)
 
 let timer: ReturnType<typeof setInterval> | null = null
 let deadline = 0
@@ -78,6 +79,7 @@ async function start() {
   error.value = ''
   status.value = null
   showStudio.value = false
+  frameLoaded.value = false
   deadline = Date.now() + READY_TIMEOUT_MS
 
   // 凭据就是会话 cookie 本身，同源请求自己会带上 —— `/status` 顺便会催一下
@@ -96,12 +98,19 @@ onUnmounted(stopPolling)
 
 <template>
   <div class="flex-1 min-h-0 flex flex-col overflow-hidden">
-    <iframe
-      v-if="showStudio"
-      :src="`${BASE}/ui/`"
-      class="flex-1 w-full min-h-0 bg-background"
-      title="Drizzle Studio"
-    />
+    <div v-if="showStudio" class="relative flex-1 min-h-0">
+      <iframe
+        :src="`${BASE}/ui/`"
+        class="absolute inset-0 h-full w-full bg-background"
+        :class="frameLoaded ? '' : 'invisible'"
+        title="Drizzle Studio"
+        @load="frameLoaded = true"
+      />
+      <div v-if="!frameLoaded" class="absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+        <Spinner />
+        <span>Loading Drizzle Studio…</span>
+      </div>
+    </div>
 
     <div v-else class="flex-1 min-h-0 flex items-center justify-center p-6 overflow-auto">
       <div class="w-full max-w-lg space-y-3">
