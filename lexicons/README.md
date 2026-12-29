@@ -24,8 +24,10 @@ atproto lexicon 文档。[lexicon](https://atproto.com/specs/lexicon) 是描述�
 `TID.nextStr()`）一致，也与 Bluesky 同款。
 
 本站帖的形状是 `title`(≤100) + `content`(≤1000)（`server/modules/posts/model.ts:4-5`）。
-出站发布把本站帖压成 `app.bsky.feed.post` 时会丢掉 `title`（`outbox.ts:208-213`），
-超过 300 字素的帖整条发不出去（`outbox.ts:220-227`）。这份 lexicon 是本站形状本身的定义。
+输入层的上限是 Elysia 的 `maxLength`（UTF-16 长度，不是字素），比 lexicon 的
+`maxGraphemes` / UTF-8 `maxLength` 更严，所以本站写出的记录不会越界。
+出站发布把本站帖压成 `app.bsky.feed.post` 时会丢掉 `title`（`outbox.ts:210-212`），
+超过 300 字素的帖整条发不出去（`outbox.ts:220-226`）。这份 lexicon 是本站形状本身的定义。
 
 ## 2. 命名与 DNS
 
@@ -88,7 +90,8 @@ const record = { $type: 'com.atproto.lexicon.schema', ...doc }
 
 ### 4.3 为什么现在不发布
 
-- pbhh.net 没有自己的 DID 和 repo，是 handle provider（`server/modules/atproto/index.ts:53`），
+- pbhh.net 没有自己的 DID 和 repo，只做 handle 解析（`server/modules/atproto/index.ts:58`
+  的 `/.well-known/atproto-did` 路由；`server/schema.ts:211`「不自建 PDS」），
   目前没有可发布的主体。
 - 三条路都被否掉：**借一个现成的 did:plc 账号**（lexicon 的权威性绑在一个跟本站无关的身份上，
   而 NSID 已经写进用户 repo 改不了）、**自建 PDS + `did:web:pbhh.net`**（存储备份升级迁移全要
@@ -96,12 +99,12 @@ const record = { $type: 'com.atproto.lexicon.schema', ...doc }
 - 规范原文是 "not currently required"，只是 "strongly advised"。**不发布不会让任何东西坏掉**：
   解析不到就是解析不到，没有降级路径，也没有东西因此报错。
 
-### 4.4 如果将来走 `did:web:pbhh.net` 或 `did:web:atproto.pbhh.net`
+### 4.4 如果将来走 `did:web:pbhh.net`、`did:web:atproto.pbhh.net` 或 `did:web:pds.pbhh.net`
 
-先做这件事：**把 `atproto` 加进 `RESERVED_LABELS`**（`server/modules/atproto/config.ts:21`）。
+先做这件事：**把 `atproto`（以及 `pds`）加进 `RESERVED_LABELS`**（`server/modules/atproto/config.ts:21`）。
 
-它现在**不在**表里，而注册时会查这张表（`server/modules/auth/service.ts:35`）——
-**也就是说今天任何人都能注册用户名 `atproto`**。一旦被认领，`atproto.pbhh.net` 就指向别人的
+它们现在都**不在**表里，而注册时会查这张表（`server/modules/auth/service.ts:35`）——
+**也就是说今天任何人都能注册用户名 `atproto` 或 `pds`**。一旦被认领，对应的子域就指向别人的
 handle 校验，那时再想收回就涉及删一个真实用户的账号。
 
 apex 与子域的区别只有一处：**谁占 `/.well-known/`**。主站已经在用它（`atproto-did`），
@@ -111,16 +114,16 @@ apex 与子域的区别只有一处：**谁占 `/.well-known/`**。主站已经�
 
 三个会**静默吞掉事件**的点，加新 collection 时每一处都要有名字：
 
-1. **`jetstream.ts:212`** —— `mirrorCommit` 的 collection 闸门，不在集合里就 `return []`。
+1. **`jetstream.ts:289`** —— `mirrorCommit` 的 collection 闸门，不在集合里就 `return []`。
    最可能的落点：`handleFrame` 里没有对应分支的话，事件会掉进 `else` → `mirrorCommit` →
-   被这道闸门吞掉。`jetstream.ts:572-575` 的注释记着这个坑为 like 踩过一次。
+   被这道闸门吞掉。`jetstream.ts:656-658` 的注释记着这个坑为 like 踩过一次。
 2. **`outbox.ts:850`** —— `deliver` 对未知 kind 直接 `fail(row, ..., permanent = true)`，行被标死。
 3. **`backfill.ts:90`** —— 全模块唯一一处 `listRecords`，只拉 `POST_COLLECTION`。
 
 其余：
 
-- `WANTED_COLLECTIONS`（`jetstream.ts:40`）加一项即可。
-- `WANTED_KINDS`（`jetstream.ts:47`）**不能动** —— 已经 4 项，是 lexicon 的上限。
+- `WANTED_COLLECTIONS`（`jetstream.ts:83`）加一项即可。
+- `WANTED_KINDS`（`jetstream.ts:90`）**不能动** —— 已经 4 项，是 lexicon 的上限。
 - `OutboxKind`（`outbox.ts:64`）加值 + `deliver` 加分支。`kind` 是无约束 text 列 ⇒ **不需要迁移**。
 - `succeed()`（`outbox.ts:787`）里那句 `if (row.kind === 'put' && cid)` 是承重的，加 kind 时要一起看。
 - scope 已经是 `transition:generic` ⇒ **不需要用户重新授权**。

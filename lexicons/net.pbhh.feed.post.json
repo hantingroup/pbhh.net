@@ -15,13 +15,13 @@
             "type": "string",
             "maxGraphemes": 100,
             "maxLength": 400,
-            "description": "Optional title, rendered above the body. Corresponds to posts.title; this site caps it at 100 graphemes."
+            "description": "Optional title, rendered above the body. Corresponds to posts.title; the site's input cap (100 UTF-16 code units) is stricter than this bound."
           },
           "content": {
             "type": "string",
             "maxGraphemes": 1000,
             "maxLength": 4000,
-            "description": "Markdown body. Corresponds to posts.content; this site caps it at 1000 graphemes."
+            "description": "Markdown body. Corresponds to posts.content; the site's input cap (1000 UTF-16 code units) is stricter than this bound."
           },
           "createdAt": {
             "type": "string",
