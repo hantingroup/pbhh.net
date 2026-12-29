@@ -18,19 +18,6 @@ const wsHandlers = new Map<ElysiaWS, {
 
 export default new Elysia({ prefix: '/admin' })
   .use(jwtPlugin)
-  .use(requireAuth)
-  .onBeforeHandle(({ username, status }) => {
-    if (!userHasCapability(username, 'admin'))
-      return status(403, { message: 'error.forbidden' })
-  })
-  .get('/logs', () => logBuffer)
-  .get('/log-dates', () => getLogDates())
-  .get('/update', () => getUpdateStatus())
-  .get('/logs/:date', ({ params, status }) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(params.date))
-      return status(400, { message: 'error.badRequest' })
-    return readLogsByDate(params.date)
-  })
   .ws('/ws', {
     /**
      * 凭据走 cookie，query 上没有东西要校验。
@@ -87,6 +74,19 @@ export default new Elysia({ prefix: '/admin' })
     close(ws) {
       closeSshSession(ws)
     },
+  })
+  .use(requireAuth)
+  .onBeforeHandle(({ username, status }) => {
+    if (!userHasCapability(username, 'admin'))
+      return status(403, { message: 'error.forbidden' })
+  })
+  .get('/logs', () => logBuffer)
+  .get('/log-dates', () => getLogDates())
+  .get('/update', () => getUpdateStatus())
+  .get('/logs/:date', ({ params, status }) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(params.date))
+      return status(400, { message: 'error.badRequest' })
+    return readLogsByDate(params.date)
   })
   .post('/update', ({ status }) => {
     const result = runUpdateScript()
