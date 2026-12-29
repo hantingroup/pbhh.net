@@ -131,7 +131,21 @@ function censorText(text: string) {
   const map = word.value?.censorMap
   if (!map || !text)
     return text
-  return [...text].map(ch => ch in map ? ` ${map[ch]} ` : ch).join('').replace(/ {2,}/g, ' ').trim()
+  let result = ''
+  let prevWasPinyin = false
+  for (const ch of text) {
+    if (ch in map) {
+      if (prevWasPinyin)
+        result += ' '
+      result += map[ch]
+      prevWasPinyin = true
+    }
+    else {
+      result += ch
+      prevWasPinyin = false
+    }
+  }
+  return result
 }
 
 function wordUrl(wordId: number, variant: number) {

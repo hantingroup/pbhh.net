@@ -139,16 +139,24 @@ export function competitions() {
  * Replace characters in text that are the answer or homophones of the answer with their pinyin.
  */
 export function censorText(text: string, answerChars: string[], answerPinyins: Set<string>): string {
-  return [...text].map((char) => {
-    if (/\s/.test(char))
-      return char
-    const charPinyin = pinyin(char, { toneType: 'symbol' })
-    if (charPinyin === char)
-      return char // not a Chinese character
-    if (answerChars.includes(char) || answerPinyins.has(charPinyin))
-      return ` ${charPinyin} `
-    return char
-  }).join('').replace(/ {2,}/g, ' ').trim()
+  let result = ''
+  let prevWasPinyin = false
+  for (const char of text) {
+    let out = char
+    let replaced = false
+    if (!/\s/.test(char)) {
+      const charPinyin = pinyin(char, { toneType: 'symbol' })
+      if (charPinyin !== char && (answerChars.includes(char) || answerPinyins.has(charPinyin))) {
+        out = charPinyin
+        replaced = true
+      }
+    }
+    if (replaced && prevWasPinyin)
+      result += ' '
+    result += out
+    prevWasPinyin = replaced
+  }
+  return result
 }
 
 export function buildCensorMap(word: typeof hantingWords.$inferSelect): Record<string, string> {
