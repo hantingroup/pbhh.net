@@ -34,10 +34,21 @@ export const userCapabilities = sqliteTable('user_capabilities', {
   primaryKey({ columns: [table.username, table.capability] }),
 ])
 
+export type PostKind = 'post' | 'article'
+
 export const posts = sqliteTable('posts', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   parentId: integer('parent_id'),
   title: text('title'),
+  /**
+   * `post` = 短帖（纯文本 + facets，≤300 字素 / 3000 字节）；`article` = 文章（标题 +
+   * Markdown，≤10,000 字符）。镜像来的 Bluesky 帖与回复恒为 `post`。
+   *
+   * 迁移前的老数据按「有标题 = article，否则 post」回填（0027）；4 条无标题但超过短帖
+   * 上限的历史顶层帖由 0028 提升为 article 并补了标题。超过短帖上限的历史回复仍为
+   * `post`（回复不能成为文章，内容不丢，只是属于 legacy 例外）。
+   */
+  kind: text('kind', { enum: ['post', 'article'] }).notNull().default('post'),
   content: text('content').notNull(),
   username: text('username').notNull().references(() => users.username),
   createdAt: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),

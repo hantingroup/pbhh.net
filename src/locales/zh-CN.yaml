@@ -144,12 +144,27 @@ post:
   quote: '{nickname}：{content}'
   quoteNameOnly: '{nickname}'
   compose:
-    placeholder: 在此题壁…
-    submit: 题壁
+    placeholder: 写个帖子…
+    submit: 发帖
+  mode:
+    label: 内容类型
+    post:
+      label: 帖子
+      hint: 最多 300 字，纯文本；同步后展示全文。
+      placeholder: 写个帖子…
+      tooLong: 帖子最多 {max} 字。
+      tooLongBytes: 帖子最多 {max} 字节。
+    article:
+      label: 文章
+      hint: 需标题，支持 Markdown；同步后显示为链接卡片。
+      titlePlaceholder: 标题（必填）
+      placeholder: 写正文，支持 Markdown
+      submit: 发布
+    switchToArticle: 改为文章
   comments: 评论
   readMore: 展开全文
   mirrored: 来自 Bluesky
-  mirroredHint: 这条帖同步自 TA 的 Bluesky 账号，赞数只算本站的（不含 Bluesky）。如果你绑定了 atproto，你在这里点的赞也会发到你自己的 Bluesky。
+  mirroredHint: 同步自 TA 的 atproto 账号，赞数只统计本站。
   notFound: 题壁不存在
   replyCount: '{n} 条回复'
   thread:
@@ -228,29 +243,29 @@ bind:
     bound: 已绑定
     unbound: 未绑定
     domainHandle: 你的 pbhh.net handle：
-    domainHandleHint: 把 Bluesky 里的 handle 改成它，你的主页就会显示在这个域名下。
+    domainHandleHint: 把 atproto 里的 handle 改成它，你的主页就会显示在这个域名下。
     currentHandle: 当前 atproto handle：
     currentDid: DID：
     intro: 填入你已有的 atproto handle（例如 alice.bsky.social），授权通过后就能把 <username>.pbhh.net 设成主页地址。
-    syncNote: 绑定后你在 Bluesky 新发的帖子会同步到这里的题壁，最近 50 条历史帖也会一并回填。
-    replyNote: 但别人在你的帖子下留的回复不会同步过来，别人对你帖子的赞也一样 —— 能同步的只有你自己在 Bluesky 上的活动。
-    publishLabel: 把这里的题壁和点赞同步发到 Bluesky
-    publishHint: 关掉后新发的题壁和新的点赞不再发过去，已经发出去的不受影响。取消赞仍然会收回 Bluesky 上对应的那条记录。
-    syncLikesLabel: 把我在 Bluesky 点的赞同步进来
-    syncLikesHint: 只管点赞：关掉后你在 Bluesky 上点的赞不再同步过来（已经同步过来的不受影响）。从 Bluesky 镜像过来的帖子与它无关。
+    syncNote: 绑定后你在 atproto 新发的帖子会同步到这里的题壁，最近 50 条历史帖也会一并回填。
+    replyNote: 但别人在你的帖子下留的回复不会同步过来，别人对你帖子的赞也一样 —— 能同步的只有你自己在 atproto 上的活动。
+    publishLabel: 把这里的题壁和点赞同步发到 atproto
+    publishHint: 关掉后新发的题壁和新的点赞不再发过去，已经发出去的不受影响。取消赞仍然会收回 atproto 上对应的那条记录。
+    syncLikesLabel: 把我在 atproto 点的赞同步进来
+    syncLikesHint: 只管点赞：关掉后你在 atproto 上点的赞不再同步过来（已经同步过来的不受影响）。从 atproto 镜像过来的帖子与它无关。
     backfillLabel: 同步历史帖
-    backfillHint: 把绑定之前写在这里、还没发到 Bluesky 的帖补发过去。标题不会跟着过去，回复会补进原来的讨论串。
+    backfillHint: 把绑定之前写在这里、还没发到 atproto 的帖补发过去。标题不会跟着过去，回复会补进原来的讨论串。
     backfill: 立即同步
-    backfillQueued: 已排入 {n} 条，正在陆续发到 Bluesky。
+    backfillQueued: 已排入 {n} 条，正在陆续发到 atproto。
     backfillErrored: 另有 {n} 条出错，可以稍后再点一次。
-    backfillParentUnpublished: 还有 {n} 条回复因为父帖不在 Bluesky 上，永远补不过去。
-    backfillUnusable: 另有 {n} 条正文为空或超过 300 字，Bluesky 收不下。
+    backfillParentUnpublished: 还有 {n} 条回复因为父帖不在 atproto 上，永远补不过去。
+    backfillUnusable: 另有 {n} 条正文为空或超过 300 字，atproto 收不下。
     backfillRemaining: 还有 {n} 条没能同步。
     backfillNothing: 没有需要同步的帖子。
-    backfillPublishDisabled: 请先打开上面「把这里的题壁和点赞同步发到 Bluesky」开关。
+    backfillPublishDisabled: 请先打开上面「把这里的题壁和点赞同步发到 atproto」开关。
     backfillFailed: 同步失败，请稍后再试。
     publishFailed: 开关没能保存，请稍后再试
-    unbindKeepsPosts: 解绑不会删除你在 Bluesky 上已经发布的帖子。
+    unbindKeepsPosts: 解绑不会删除你在 atproto 上已经发布的帖子。
     handleLabel: atproto handle
     handlePlaceholder: alice.bsky.social
     handleRequired: 请填写 atproto handle
@@ -259,7 +274,7 @@ bind:
     redirectHint: 点击后会跳去你的 PDS 完成授权，然后自动回到本页。
     unbind: 解绑
     unbindConfirmTitle: 确认解绑 atproto？
-    unbindConfirmDescription: 如果你已经把自己的 Bluesky handle 改成了 {handle}，解绑会让它当场失效，Bluesky 会把你的 handle 打回原样。确定继续？
+    unbindConfirmDescription: 如果你已经把自己的 atproto handle 改成了 {handle}，解绑会让它当场失效，atproto 会把你的 handle 打回原样。确定继续？
     unbindFailed: 解绑失败，请稍后再试
     loadFailed: 加载绑定状态失败，请稍后再试
     boundSuccess: 绑定成功。

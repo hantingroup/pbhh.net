@@ -9,9 +9,11 @@ import UserAvatar from '@/components/UserAvatar.vue'
 import { useMarkdown } from '@/composables/useMarkdown'
 import useTimeStr from '@/composables/useTimeStr'
 import { api, user } from '@/lib/api'
+import { segmentPlainText } from '@/lib/facets'
 
 const props = defineProps<{
   id: number
+  kind?: 'post' | 'article'
   title?: string
   content: string
   username: string
@@ -47,7 +49,13 @@ function openPost() {
   router.push(`/post/${props.id}`)
 }
 
-const renderedContent = useMarkdown(() => props.content)
+/**
+ * 有标题的是文章（Markdown 渲染）；没有标题的是短帖 / 回复（纯文本 + facets）。
+ * 镜像来的 Bluesky 帖也没有标题，所以同样按纯文本渲染。
+ */
+const isArticle = computed(() => props.kind ? props.kind === 'article' : !!props.title)
+const renderedContent = useMarkdown(() => isArticle.value ? props.content : '')
+const segments = computed(() => isArticle.value ? [] : segmentPlainText(props.content))
 const isOwn = computed(() => user.value?.username === props.username)
 
 const contentRef = ref<HTMLElement | null>(null)
@@ -160,11 +168,37 @@ function handleReplyClick() {
       <div class="mt-2">
         <p v-if="title" class="font-bold text-sm mb-1">{{ title }}</p>
         <div
+          v-if="isArticle"
           ref="contentRef"
           class="prose prose-sm max-w-none wrap-break-word"
           :class="{ 'line-clamp-6': !expanded }"
           v-html="renderedContent"
         />
+        <div
+          v-else
+          ref="contentRef"
+          class="text-sm leading-6 whitespace-pre-wrap wrap-break-word"
+          :class="{ 'line-clamp-6': !expanded }"
+        >
+          <template v-for="(segment, i) in segments" :key="i">
+            <a
+              v-if="segment.type !== 'text'"
+              :href="segment.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline"
+              :class="segment.type === 'mention'
+                ? 'text-sky-500'
+                : segment.type === 'tag'
+                  ? 'text-sky-500'
+                  : 'text-primary underline decoration-foreground/30 underline-offset-2'"
+              @click.stop
+            >{{ segment.text }}</a>
+            <template v-else>
+              {{ segment.text }}
+            </template>
+          </template>
+        </div>
         <span
           v-if="overflows"
           class="text-xs text-muted-foreground hover:underline cursor-pointer mt-0.5 inline-block"

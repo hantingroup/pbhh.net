@@ -190,6 +190,20 @@
       "when": 1789453172157,
       "tag": "0026_damp_miss_america",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1798514230067,
+      "tag": "0027_posts_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1798514492933,
+      "tag": "0028_promote_legacy_long_posts",
+      "breakpoints": true
     }
   ]
 }

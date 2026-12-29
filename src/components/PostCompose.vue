@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { FileText, Info, MessageSquare } from 'lucide-vue-next'
 import { createPostBody } from 'server/modules/posts/model'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -9,6 +10,9 @@ import { Textarea } from '@/components/ui/textarea'
 import UserAvatar from '@/components/UserAvatar.vue'
 import { validateField } from '@/composables/useValidators'
 import { api, user } from '@/lib/api'
+import { graphemeLength, SHORT_POST_MAX_BYTES, SHORT_POST_MAX_GRAPHEMES, utf8ByteLength } from '@/lib/text'
+
+type ComposeMode = 'post' | 'article'
 
 const props = defineProps<{
   parentId?: number
@@ -29,13 +33,76 @@ const titleMaxLength = createPostBody.properties.title.maxLength!
 const contentSchema = createPostBody.properties.content
 const titleSchema = createPostBody.properties.title
 
+const mode = ref<ComposeMode>('post')
+/** 回复只有短帖一种形态，没有标题，也不写 document。 */
+const effectiveMode = computed<ComposeMode>(() => props.parentId ? 'post' : mode.value)
+
+const modeOptions = [
+  { value: 'post' as const, icon: MessageSquare, label: 'post.mode.post.label', hint: 'post.mode.post.hint' },
+  { value: 'article' as const, icon: FileText, label: 'post.mode.article.label', hint: 'post.mode.article.hint' },
+]
+
 const title = ref('')
 const content = ref('')
+const titleTouched = ref(false)
 const submitting = ref(false)
 const serverError = ref('')
 
-const titleError = computed(() => title.value ? validateField(composer, titleSchema, title.value, 'post.title') || '' : '')
-const contentError = computed(() => validateField(composer, contentSchema, content.value, 'post.content') || '')
+const graphemes = computed(() => graphemeLength(content.value))
+const bytes = computed(() => utf8ByteLength(content.value))
+
+const shortLimitExceeded = computed(() => effectiveMode.value === 'post' && (
+  graphemes.value > SHORT_POST_MAX_GRAPHEMES || bytes.value > SHORT_POST_MAX_BYTES
+))
+
+const titleError = computed(() => {
+  if (!titleTouched.value || effectiveMode.value !== 'article')
+    return ''
+  return validateField(composer, titleSchema, title.value, 'post.title') || ''
+})
+
+const contentError = computed(() => {
+  if (!content.value.trim())
+    return ''
+  const base = validateField(composer, contentSchema, content.value, 'post.content')
+  if (base)
+    return base
+  if (effectiveMode.value === 'post') {
+    if (graphemes.value > SHORT_POST_MAX_GRAPHEMES)
+      return t('post.mode.post.tooLong', { max: SHORT_POST_MAX_GRAPHEMES })
+    if (bytes.value > SHORT_POST_MAX_BYTES)
+      return t('post.mode.post.tooLongBytes', { max: SHORT_POST_MAX_BYTES })
+  }
+  return ''
+})
+
+const canSubmit = computed(() => {
+  if (submitting.value || !content.value.trim() || contentError.value)
+    return false
+  if (effectiveMode.value === 'article')
+    return !!title.value.trim() && !validateField(composer, titleSchema, title.value, 'post.title')
+  return true
+})
+
+const textareaPlaceholder = computed(() => {
+  if (props.placeholder)
+    return props.placeholder
+  if (props.parentId)
+    return t('post.reply.placeholder')
+  return effectiveMode.value === 'article' ? t('post.mode.article.placeholder') : t('post.mode.post.placeholder')
+})
+
+const submitLabel = computed(() => {
+  if (props.parentId)
+    return t('post.reply.submit')
+  return effectiveMode.value === 'article' ? t('post.mode.article.submit') : t('post.compose.submit')
+})
+
+function setMode(next: ComposeMode) {
+  if (props.parentId)
+    return
+  mode.value = next
+}
 
 const textareaRef = ref<{ $el: HTMLTextAreaElement } | null>(null)
 
@@ -53,15 +120,19 @@ watch(content, async () => {
 })
 
 async function submit() {
-  if (!content.value.trim() || contentError.value)
+  if (!canSubmit.value)
     return
-  if (!props.parentId && titleError.value)
-    return
+  if (effectiveMode.value === 'article')
+    titleTouched.value = true
   submitting.value = true
   serverError.value = ''
   const { error } = props.parentId
     ? await api.posts({ id: props.parentId }).reply.post({ content: content.value.trim() })
-    : await api.posts.post({ title: title.value.trim() || undefined, content: content.value.trim() })
+    : await api.posts.post(
+        effectiveMode.value === 'article'
+          ? { kind: 'article' as const, title: title.value.trim(), content: content.value.trim() }
+          : { kind: 'post' as const, content: content.value.trim() },
+      )
   submitting.value = false
   if (error) {
     serverError.value = t('post.errors.postFailed')
@@ -69,6 +140,8 @@ async function submit() {
   }
   title.value = ''
   content.value = ''
+  titleTouched.value = false
+  mode.value = 'post'
   emit('posted')
 }
 
@@ -104,33 +177,95 @@ defineExpose({ focus })
       <span v-if="replyTo" class="text-xs text-muted-foreground">
         {{ t('post.replyTo', { nickname: replyTo }) }}
       </span>
+
+      <div v-if="!parentId" class="ml-auto flex items-center gap-1.5 shrink-0">
+        <div
+          class="inline-flex items-stretch divide-x divide-border rounded-full border bg-muted/40"
+          role="tablist"
+          :aria-label="t('post.mode.label')"
+        >
+          <button
+            v-for="option in modeOptions"
+            :key="option.value"
+            type="button"
+            role="tab"
+            :aria-selected="mode === option.value"
+            class="inline-flex items-center gap-1 py-1 pl-2.5 pr-1.5 text-xs font-medium transition-colors cursor-pointer first:rounded-l-full last:rounded-r-full"
+            :class="mode === option.value
+              ? 'bg-primary text-primary-foreground'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground'"
+            @click="setMode(option.value)"
+          >
+            <component :is="option.icon" class="size-3.5" />
+            {{ t(option.label) }}
+            <span class="group/info relative -my-0.5 -mr-0.5 inline-flex shrink-0 p-0.5">
+              <Info class="size-3.5 opacity-70 transition-opacity group-hover/info:opacity-100" />
+              <span
+                role="tooltip"
+                class="pointer-events-none invisible opacity-0 absolute right-0 top-full mt-2 z-30 w-max max-w-56 rounded-lg border bg-popover px-3 py-2 text-xs font-normal leading-relaxed text-popover-foreground shadow-md transition-opacity group-hover/info:visible group-hover/info:opacity-100"
+              >
+                {{ t(option.hint) }}
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <div class="min-w-0">
       <Input
-        v-if="!parentId"
+        v-if="!parentId && effectiveMode === 'article'"
         v-model="title"
-        :placeholder="t('field.post.title.placeholder')"
+        :placeholder="t('post.mode.article.titlePlaceholder')"
         :maxlength="titleMaxLength"
         class="border-none px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 font-bold text-base bg-transparent"
+        :aria-invalid="!!titleError"
+        @blur="titleTouched = true"
       />
+      <p v-if="titleError" class="text-xs text-destructive mt-1">
+        {{ titleError }}
+      </p>
 
       <Textarea
         ref="textareaRef"
         v-model="content"
-        :placeholder="placeholder ?? (parentId ? t('post.reply.placeholder') : t('post.compose.placeholder'))"
+        :placeholder="textareaPlaceholder"
         :maxlength="maxLength"
         class="border-none px-0 resize-none shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-base mt-1 overflow-hidden bg-transparent"
         style="min-height: 4.5rem"
         @keydown="handleKeydown"
       />
 
+      <div
+        v-if="!parentId && effectiveMode === 'post' && shortLimitExceeded"
+        class="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed px-3 py-2 text-xs"
+      >
+        <span class="text-destructive">{{ contentError }}</span>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          class="h-7 rounded-full px-3 text-xs"
+          @click="setMode('article')"
+        >
+          {{ t('post.mode.switchToArticle') }}
+        </Button>
+      </div>
+      <p v-else-if="contentError" class="text-sm text-destructive mt-2">
+        {{ contentError }}
+      </p>
+
       <div class="flex items-center justify-between pt-3 border-t mt-1">
         <span
-          class="text-sm text-muted-foreground select-none"
-          :class="{ 'text-destructive': contentError }"
+          class="text-sm text-muted-foreground select-none tabular-nums"
+          :class="{ 'text-destructive': !!contentError || shortLimitExceeded }"
         >
-          {{ content.length }}/{{ maxLength }}
+          <template v-if="effectiveMode === 'post'">
+            {{ graphemes }}/{{ SHORT_POST_MAX_GRAPHEMES }}
+          </template>
+          <template v-else>
+            {{ content.length }}/{{ maxLength }}
+          </template>
         </span>
         <div class="flex items-center gap-2">
           <Button
@@ -145,11 +280,11 @@ defineExpose({ focus })
           <Button
             class="rounded-full font-bold px-5"
             size="sm"
-            :disabled="!content.trim() || !!contentError || submitting"
+            :disabled="!canSubmit"
             @click="submit"
           >
             <Spinner v-if="submitting" data-icon="inline-start" />
-            {{ parentId ? t('post.reply.submit') : t('post.compose.submit') }}
+            {{ submitLabel }}
           </Button>
         </div>
       </div>

@@ -1,9 +1,10 @@
+import { RichText } from '@atproto/api'
 import { Elysia, t } from 'elysia'
 import * as AtprotoOutbox from '../atproto/outbox'
 import { optionalAuth, requireAuth } from '../auth/guard'
 import * as AuthService from '../auth/service'
 import { bus } from '../events/bus'
-import { createPostBody, replyBody } from './model'
+import { createPostBody, replyBody, SHORT_POST_MAX_BYTES, SHORT_POST_MAX_GRAPHEMES } from './model'
 import * as PostService from './service'
 
 export default new Elysia()
@@ -30,7 +31,28 @@ export default new Elysia()
     PostService.listAncestors(Number(params.id), username))
   .use(requireAuth)
   .post('/posts', ({ body, status, username }) => {
-    const postId = PostService.create(username, body.content, body.title)
+    // 旧客户端不带 `kind`：有 title 的按文章、没有的按短帖，保持兼容。
+    const isArticle = body.kind === 'article' || (body.kind === undefined && !!body.title)
+    if (isArticle) {
+      if (!body.title?.trim())
+        return status(400, { message: 'error.badRequest' })
+    }
+    else {
+      if (body.title)
+        return status(400, { message: 'error.badRequest' })
+      const rich = new RichText({ text: body.content })
+      if (rich.graphemeLength > SHORT_POST_MAX_GRAPHEMES)
+        return status(400, { message: 'error.badRequest' })
+      if (new TextEncoder().encode(body.content).length > SHORT_POST_MAX_BYTES)
+        return status(400, { message: 'error.badRequest' })
+    }
+    const postId = PostService.create(
+      username,
+      body.content,
+      isArticle ? body.title : undefined,
+      undefined,
+      isArticle ? 'article' : 'post',
+    )
     bus.publish('net.pbhh.post.created', { username, postId })
     // 写路径**显式调用**，不订阅总线 —— 见 outbox.ts 开头的说明。同步函数，
     // 内部自己判断有没有绑定、有没有关掉发布。

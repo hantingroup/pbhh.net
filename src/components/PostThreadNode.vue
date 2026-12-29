@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 interface ThreadNode {
   id: number
   parentId: number
+  kind?: 'post' | 'article'
   title?: string
   content: string
   username: string

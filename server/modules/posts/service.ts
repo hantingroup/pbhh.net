@@ -10,6 +10,7 @@ function query(where?: SQL, order: 'asc' | 'desc' = 'desc') {
     .select({
       id: posts.id,
       parentId: posts.parentId,
+      kind: posts.kind,
       title: posts.title,
       content: posts.content,
       username: posts.username,
@@ -55,6 +56,7 @@ function toItem(row: Row, likedIds: Set<number>) {
   return {
     id: row.id,
     parentId: row.parentId ?? undefined,
+    kind: row.kind,
     title: row.title ?? undefined,
     content: row.content,
     username: row.username,
@@ -259,9 +261,16 @@ export function listReplies(parentId: number, viewerUsername?: string) {
   return rows.map(r => toItem(r, getLikedIds(viewerUsername)))
 }
 
-export function create(username: string, content: string, title?: string, parentId?: number): number {
+export function create(
+  username: string,
+  content: string,
+  title?: string,
+  parentId?: number,
+  kind: 'post' | 'article' = title ? 'article' : 'post',
+): number {
   const result = db.insert(posts).values({
     username,
+    kind,
     title: title || null,
     content,
     parentId: parentId ?? null,

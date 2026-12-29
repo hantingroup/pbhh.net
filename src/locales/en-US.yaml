@@ -149,12 +149,27 @@ post:
   quote: '{nickname}: {content}'
   quoteNameOnly: '{nickname}'
   compose:
-    placeholder: Write here...
+    placeholder: Write a post...
     submit: Post
+  mode:
+    label: Content type
+    post:
+      label: Post
+      hint: Up to 300 characters of plain text; synced in full.
+      placeholder: Write a post...
+      tooLong: Posts allow at most {max} characters.
+      tooLongBytes: Posts allow at most {max} bytes.
+    article:
+      label: Article
+      hint: Needs a title, supports Markdown; synced as a link card.
+      titlePlaceholder: Title (required)
+      placeholder: Write the body in Markdown
+      submit: Publish
+    switchToArticle: Switch to article
   comments: Comments
   readMore: Read more
   mirrored: From Bluesky
-  mirroredHint: This post was synced from their Bluesky account. The like count here is this site's own — Bluesky likes are not included. If you have atproto linked, likes you leave here also go to your own Bluesky.
+  mirroredHint: Synced from their atproto account. Likes count this site only.
   notFound: Post not found
   replyCount: '{n} replies'
   thread:
@@ -234,51 +249,51 @@ bind:
     title: atproto linking
     bound: Linked
     unbound: Not linked
-    domainHandle: 'Your pbhh.net handle:'
+    domainHandle: 'Your pbhh.net handle: '
     domainHandleHint: >-
-      Point your Bluesky handle here and your profile will live under this domain.
+      Point your atproto handle here and your profile will live under this domain.
     currentHandle: 'Current atproto handle:'
     currentDid: 'DID:'
     intro: >-
       Enter the atproto handle you already have (for example alice.bsky.social).
       Once authorized you can set <username>.pbhh.net as your profile address.
     syncNote: >-
-      Posts you publish on Bluesky after linking show up in the wall here, along
+      Posts you publish on atproto after linking show up in the wall here, along
       with your 50 most recent existing posts.
     replyNote: >-
       Replies other people leave on your posts are not synced, and neither are
-      their likes — only your own activity on Bluesky comes across.
-    publishLabel: Publish my posts and likes here to Bluesky
+      their likes — only your own activity on atproto comes across.
+    publishLabel: Publish my posts and likes here to atproto
     publishHint: >-
-      When off, new posts and new likes stop going to Bluesky. Things already
+      When off, new posts and new likes stop going to atproto. Things already
       published are not affected. Unliking still retracts the matching record
-      on Bluesky.
-    syncLikesLabel: Sync the likes I make on Bluesky
+      on atproto.
+    syncLikesLabel: Sync the likes I make on atproto
     syncLikesHint: >-
-      Covers likes only — when off, likes you make on Bluesky stop coming here
-      (ones already synced are unaffected). Posts mirrored from Bluesky are
+      Covers likes only — when off, likes you make on atproto stop coming here
+      (ones already synced are unaffected). Posts mirrored from atproto are
       not affected by this switch.
     backfillLabel: Sync existing posts
     backfillHint: >-
       Publishes posts you wrote here before linking, which never made it to
-      Bluesky. Titles do not travel with them; replies are added to their
+      atproto. Titles do not travel with them; replies are added to their
       original thread.
     backfill: Sync now
-    backfillQueued: '{n} queued and on their way to Bluesky.'
+    backfillQueued: '{n} queued and on their way to atproto.'
     backfillErrored: '{n} failed — you can try again later.'
     backfillParentUnpublished: >-
       {n} replies can never be synced, because their parent post is not on
-      Bluesky.
+      atproto.
     backfillUnusable: >-
-      {n} have empty or over-300-character text, which Bluesky will not accept.
+      {n} have empty or over-300-character text, which atproto will not accept.
     backfillRemaining: '{n} could not be synced.'
     backfillNothing: Nothing to sync.
     backfillPublishDisabled: >-
-      Turn on "Publish my posts and likes here to Bluesky" above first.
+      Turn on "Publish my posts and likes here to atproto" above first.
     backfillFailed: Sync failed. Please try again later.
     publishFailed: The setting could not be saved. Please try again later.
     unbindKeepsPosts: >-
-      Unlinking does not delete posts you have already published to Bluesky.
+      Unlinking does not delete posts you have already published to atproto.
     handleLabel: atproto handle
     handlePlaceholder: alice.bsky.social
     handleRequired: Please enter your atproto handle
@@ -288,8 +303,8 @@ bind:
     unbind: Unlink
     unbindConfirmTitle: Unlink atproto?
     unbindConfirmDescription: >-
-      If you have already changed your Bluesky handle to {handle}, unlinking will
-      break it immediately and Bluesky will revert your handle. Continue?
+      If you have already changed your atproto handle to {handle}, unlinking will
+      break it immediately and atproto will revert your handle. Continue?
     unbindFailed: Failed to unlink. Please try again later.
     loadFailed: Failed to load linking status. Please try again later.
     boundSuccess: Linked successfully.

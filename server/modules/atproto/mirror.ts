@@ -218,6 +218,7 @@ export function mirrorRecord(tx: Tx, input: RecordInput): MirrorOutcome | undefi
     .insert(posts)
     .values({
       username,
+      kind: 'post',
       content: text,
       parentId,
       createdAt,
