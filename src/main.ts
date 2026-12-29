@@ -17,13 +17,13 @@ applyTheme(getInitialTheme())
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', component: () => import('@/views/Home.vue') },
-    { path: '/login', component: () => import('@/views/Login.vue'), meta: { guestOnly: true } },
-    { path: '/signup', component: () => import('@/views/Signup.vue'), meta: { guestOnly: true } },
-    { path: '/settings', component: () => import('@/views/Settings.vue'), meta: { authRequired: true } },
+    { path: '/', component: () => import('@/views/home/Home.vue') },
+    { path: '/login', component: () => import('@/views/auth/Login.vue'), meta: { guestOnly: true } },
+    { path: '/signup', component: () => import('@/views/auth/Signup.vue'), meta: { guestOnly: true } },
+    { path: '/settings', component: () => import('@/views/settings/Settings.vue'), meta: { authRequired: true } },
     {
       path: '/admin',
-      component: () => import('@/views/Admin.vue'),
+      component: () => import('@/views/admin/Admin.vue'),
       meta: { capabilityRequired: 'admin:view' },
       redirect: '/admin/log',
       children: [
@@ -31,20 +31,20 @@ const router = createRouter({
         { path: 'database', component: () => import('@/views/admin/AdminDatabase.vue') },
       ],
     },
-    { path: '/inbox', component: () => import('@/views/Inbox.vue'), meta: { authRequired: true } },
-    { path: '/mail/compose', component: () => import('@/views/MailCompose.vue'), meta: { authRequired: true } },
-    { path: '/mail/:id', component: () => import('@/views/MailDetail.vue'), props: route => ({ id: Number(route.params.id) }), meta: { authRequired: true } },
-    { path: '/rooms', component: () => import('@/views/RoomList.vue') },
-    { path: '/rooms/:id', component: () => import('@/views/RoomChat.vue'), props: route => ({ id: Number(route.params.id) }) },
-    { path: '/post', component: () => import('@/views/PostPage.vue') },
-    { path: '/post/:id', component: () => import('@/views/PostDetail.vue'), props: route => ({ id: Number(route.params.id) }) },
-    { path: '/hanting', component: () => import('@/views/Hanting.vue') },
-    { path: '/hanting/:key', component: () => import('@/views/Hanting.vue'), props: (route) => {
+    { path: '/inbox', component: () => import('@/views/mail/Inbox.vue'), meta: { authRequired: true } },
+    { path: '/mail/compose', component: () => import('@/views/mail/MailCompose.vue'), meta: { authRequired: true } },
+    { path: '/mail/:id', component: () => import('@/views/mail/MailDetail.vue'), props: route => ({ id: Number(route.params.id) }), meta: { authRequired: true } },
+    { path: '/rooms', component: () => import('@/views/rooms/RoomList.vue') },
+    { path: '/rooms/:id', component: () => import('@/views/rooms/RoomChat.vue'), props: route => ({ id: Number(route.params.id) }) },
+    { path: '/post', component: () => import('@/views/post/PostPage.vue') },
+    { path: '/post/:id', component: () => import('@/views/post/PostDetail.vue'), props: route => ({ id: Number(route.params.id) }) },
+    { path: '/hanting', component: () => import('@/views/hanting/Hanting.vue') },
+    { path: '/hanting/:key', component: () => import('@/views/hanting/Hanting.vue'), props: (route) => {
       const key = String(route.params.key)
       const match = key.match(/^(\d+)([a-z])?$/)
       return { wordId: Number(match?.[1]), variant: match?.[2] ? match?.[2].charCodeAt(0) - 97 : 0 }
     } },
-    { path: '/@:username', component: () => import('@/views/UserPage.vue') },
+    { path: '/@:username', component: () => import('@/views/user/UserPage.vue') },
     { path: '/:pathMatch(.*)*', component: () => import('@/views/NotFound.vue') },
   ],
 })

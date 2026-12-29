@@ -4,12 +4,12 @@ import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { Separator } from '@/components/ui/separator'
-import SettingsAtproto from './settings/SettingsAtproto.vue'
-import SettingsBind from './settings/SettingsBind.vue'
-import SettingsHitokoto from './settings/SettingsHitokoto.vue'
-import SettingsNotifications from './settings/SettingsNotifications.vue'
-import SettingsProfile from './settings/SettingsProfile.vue'
-import SettingsAppearance from './settings/SettingsTheme.vue'
+import SettingsAtproto from './SettingsAtproto.vue'
+import SettingsBind from './SettingsBind.vue'
+import SettingsHitokoto from './SettingsHitokoto.vue'
+import SettingsNotifications from './SettingsNotifications.vue'
+import SettingsProfile from './SettingsProfile.vue'
+import SettingsAppearance from './SettingsTheme.vue'
 
 const { t } = useI18n()
 const route = useRoute()
