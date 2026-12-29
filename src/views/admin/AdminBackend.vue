@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { LogEntry } from './AdminLog.vue'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { Button } from '@/components/ui/button'
 import { API_BASE, user } from '@/lib/api'
 import { hasCapability } from '@/lib/capabilities'
@@ -20,7 +21,9 @@ interface UpdateStatus {
   error: string | null
 }
 
-const canRunUpdate = computed(() => hasCapability(user.value?.capabilities, 'admin:update'))
+const route = useRoute()
+const isActive = computed(() => route.path === '/admin/log')
+
 const LOG_PAGE_SIZE = 500
 const backendLogs = ref<LogEntry[]>([])
 const autoScroll = ref(true)
@@ -29,8 +32,6 @@ const logDates = ref<string[]>([])
 const selectedDate = ref('')
 const historyLogs = ref<LogEntry[]>([])
 const historyLoading = ref(false)
-const updateSubmitting = ref(false)
-const updateError = ref('')
 const updateState = ref<UpdateStatus | null>(null)
 
 /**
@@ -43,7 +44,6 @@ const credentials = { credentials: 'include' } as const
 const displayLogs = computed(() => selectedDate.value ? historyLogs.value : backendLogs.value)
 const totalLogPages = computed(() => Math.max(1, Math.ceil(displayLogs.value.length / LOG_PAGE_SIZE)))
 const pagedLogs = computed(() => displayLogs.value.slice(logPage.value * LOG_PAGE_SIZE, (logPage.value + 1) * LOG_PAGE_SIZE))
-const isUpdateBusy = computed(() => updateSubmitting.value || updateState.value?.running === true)
 const latestUpdateLine = computed(() => {
   const lines = updateState.value?.lastOutput
   return lines?.[lines.length - 1] ?? ''
@@ -54,8 +54,6 @@ const updateSummary = computed(() => {
 
   if (state?.running)
     return `update.sh running${state.startedAt ? ` · ${formatTimestamp(state.startedAt)}` : ''}`
-  if (updateError.value)
-    return updateError.value
   if (state?.status === 'success')
     return `update.sh succeeded${state.finishedAt ? ` · ${formatTimestamp(state.finishedAt)}` : ''}`
   if (state?.status === 'failed')
@@ -70,8 +68,6 @@ const updateDetail = computed(() => {
 
   if (state.running)
     return latestUpdateLine.value || (state.pid ? `PID ${state.pid}` : 'waiting for output')
-  if (updateError.value)
-    return ''
   if (state.status === 'failed')
     return state.error || latestUpdateLine.value || getExitSummary(state)
   if (state.status === 'success')
@@ -134,47 +130,6 @@ async function loadUpdateStatus() {
 
   const body = await res.json()
   applyUpdateState(body)
-  if (body?.status && body.status !== 'idle')
-    updateError.value = ''
-}
-
-async function runUpdate() {
-  if (isUpdateBusy.value)
-    return
-
-  updateSubmitting.value = true
-  updateError.value = ''
-  selectedDate.value = ''
-  autoScroll.value = true
-
-  try {
-    const res = await fetch(`${API_BASE}/admin/update`, {
-      method: 'POST',
-      ...credentials,
-    })
-    const body = await res.json().catch(() => ({}))
-
-    if (!res.ok) {
-      applyUpdateState(body.update)
-      updateError.value = body.message === 'error.updateScriptMissing'
-        ? 'update.sh not found'
-        : body.message === 'error.updateAlreadyRunning'
-          ? ''
-          : 'failed to run update.sh'
-      if (!body.update)
-        await loadUpdateStatus()
-      return
-    }
-
-    applyUpdateState(body.update)
-    await loadUpdateStatus()
-  }
-  catch {
-    updateError.value = 'failed to run update.sh'
-  }
-  finally {
-    updateSubmitting.value = false
-  }
 }
 
 watch(selectedDate, (date) => {
@@ -270,58 +225,51 @@ onUnmounted(() => {
 
 <template>
   <div class="flex-1 min-h-0 overflow-hidden flex flex-col">
-    <div class="px-4 py-3 flex items-center gap-4 overflow-x-auto border-b bg-background">
-      <div class="flex items-center gap-2 shrink-0">
-        <div v-if="updateSummary || updateDetail" class="text-right leading-4">
-          <div v-if="updateSummary" class="text-xs text-muted-foreground">
-            {{ updateSummary }}
-          </div>
-          <div v-if="updateDetail" class="text-xs text-muted-foreground max-w-md truncate">
-            {{ updateDetail }}
+    <Teleport v-if="isActive" to="#admin-header-controls">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 shrink-0">
+          <div v-if="updateSummary || updateDetail" class="text-right leading-4">
+            <div v-if="updateSummary" class="text-xs text-muted-foreground">
+              {{ updateSummary }}
+            </div>
+            <div v-if="updateDetail" class="text-xs text-muted-foreground max-w-md truncate">
+              {{ updateDetail }}
+            </div>
           </div>
         </div>
-        <Button
-          v-if="canRunUpdate"
-          variant="outline"
-          size="sm"
-          :disabled="isUpdateBusy"
-          @click="runUpdate"
-        >
-          {{ isUpdateBusy ? 'Running…' : 'update.sh' }}
-        </Button>
-      </div>
-      <div class="ml-auto flex items-center gap-2 shrink-0">
-        <select
-          v-model="selectedDate"
-          class="text-xs border rounded px-2 py-1 bg-background text-foreground"
-        >
-          <option value="">
-            Live
-          </option>
-          <option v-for="d in logDates" :key="d" :value="d">
-            {{ d }}
-          </option>
-        </select>
-        <template v-if="!selectedDate">
-          <label class="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer">
-            <input v-model="autoScroll" type="checkbox" class="size-3">
-            Auto-scroll
-          </label>
-        </template>
-        <template v-if="totalLogPages > 1">
-          <Button variant="ghost" size="sm" :disabled="logPage === 0" @click="logPage--">
-            Previous
+        <div class="flex items-center gap-2 shrink-0">
+          <select
+            v-model="selectedDate"
+            class="text-xs border rounded px-2 py-1 bg-background text-foreground"
+          >
+            <option value="">
+              Live
+            </option>
+            <option v-for="d in logDates" :key="d" :value="d">
+              {{ d }}
+            </option>
+          </select>
+          <template v-if="!selectedDate">
+            <label class="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer">
+              <input v-model="autoScroll" type="checkbox" class="size-3">
+              Auto-scroll
+            </label>
+          </template>
+          <template v-if="totalLogPages > 1">
+            <Button variant="ghost" size="sm" :disabled="logPage === 0" @click="logPage--">
+              Previous
+            </Button>
+            <span class="text-xs text-muted-foreground">{{ logPage + 1 }}/{{ totalLogPages }}</span>
+            <Button variant="ghost" size="sm" :disabled="logPage >= totalLogPages - 1" @click="logPage++">
+              Next
+            </Button>
+          </template>
+          <Button v-if="!selectedDate" variant="outline" size="sm" @click="backendLogs = []">
+            Clear
           </Button>
-          <span class="text-xs text-muted-foreground">{{ logPage + 1 }}/{{ totalLogPages }}</span>
-          <Button variant="ghost" size="sm" :disabled="logPage >= totalLogPages - 1" @click="logPage++">
-            Next
-          </Button>
-        </template>
-        <Button v-if="!selectedDate" variant="outline" size="sm" @click="backendLogs = []">
-          Clear
-        </Button>
+        </div>
       </div>
-    </div>
+    </Teleport>
 
     <AdminLog
       :logs="pagedLogs"

@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { Database, ScrollText, Terminal } from 'lucide-vue-next'
+import { computed, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import NavBrand from '@/components/NavBrand.vue'
 import NavUser from '@/components/NavUser.vue'
+import PillSwitch from '@/components/PillSwitch.vue'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { API_BASE, unreadCount, user } from '@/lib/api'
+import { hasCapability } from '@/lib/capabilities'
 
 let sse: EventSource | null = null
 
@@ -34,6 +37,25 @@ function getViewport(): HTMLElement | null {
 
 const scrollPositions = new Map<string, number>()
 const router = useRouter()
+const route = useRoute()
+
+const isAdminRoute = computed(() => route.path === '/admin' || route.path.startsWith('/admin/'))
+const canViewAdmin = computed(() => hasCapability(user.value?.capabilities, 'admin:view'))
+const canSsh = computed(() => hasCapability(user.value?.capabilities, 'admin'))
+
+const adminTabs = computed(() => [
+  { key: 'log', label: 'Log', icon: ScrollText, to: '/admin/log' },
+  { key: 'database', label: 'Database', icon: Database, to: '/admin/database' },
+  ...(canSsh.value ? [{ key: 'ssh', label: 'SSH', icon: Terminal, to: '/admin/ssh' }] : []),
+])
+
+const currentAdminTab = computed(() => {
+  if (route.path === '/admin/database')
+    return 'database'
+  if (route.path === '/admin/ssh')
+    return 'ssh'
+  return 'log'
+})
 
 const keepAlivePatterns = [/^\/post$/, /^\/@/]
 const keepAliveIncludes = ['PostPage', 'UserPage']
@@ -64,9 +86,21 @@ router.afterEach((to) => {
 
 <template>
   <div class="flex flex-col min-h-screen">
-    <header class="h-16 px-8 border-b w-full flex justify-between items-center select-none">
+    <header class="h-16 px-8 border-b w-full flex items-center gap-3 select-none">
       <NavBrand />
-      <NavUser v-if="user" v-bind="user" />
+      <template v-if="isAdminRoute && canViewAdmin">
+        <span class="text-2xl font-bold shrink-0">Admin</span>
+        <PillSwitch
+          :items="adminTabs"
+          :model-value="currentAdminTab"
+          aria-label="Admin"
+          class="shrink-0"
+        />
+      </template>
+      <div id="admin-header-controls" class="ml-auto flex items-center gap-3 min-w-0" />
+      <div v-if="user" class="shrink-0">
+        <NavUser v-bind="user" />
+      </div>
     </header>
     <ScrollArea class="h-[calc(100vh-4rem)] w-full">
       <main class="flex flex-col items-center min-h-[calc(100vh-4rem)]">

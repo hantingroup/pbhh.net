@@ -3,6 +3,7 @@ import { Eye, FileText, MessageSquare, Pencil } from 'lucide-vue-next'
 import { createPostBody } from 'server/modules/posts/model'
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import PillSwitch from '@/components/PillSwitch.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Spinner } from '@/components/ui/spinner'
@@ -103,12 +104,23 @@ const submitLabel = computed(() => {
   return effectiveMode.value === 'article' ? t('post.compose.article.submit') : t('post.compose.post.submit')
 })
 
+const pillItems = computed(() => modeOptions.map(option => ({
+  key: option.value,
+  icon: option.icon,
+  label: t(option.label),
+})))
+
 function setMode(next: ComposeMode) {
   if (props.parentId)
     return
   mode.value = next
   if (next !== 'article')
     previewing.value = false
+}
+
+function onModeChange(key: string) {
+  if (key === 'post' || key === 'article')
+    setMode(key)
 }
 
 function togglePreview() {
@@ -210,27 +222,12 @@ defineExpose({ focus })
       />
 
       <div v-if="!parentId" class="ml-auto flex items-center gap-1.5 shrink-0">
-        <div
-          class="inline-flex items-stretch divide-x divide-border rounded-full border bg-muted/40"
-          role="tablist"
+        <PillSwitch
+          :items="pillItems"
+          :model-value="mode"
           :aria-label="t('post.compose.typeLabel')"
-        >
-          <button
-            v-for="option in modeOptions"
-            :key="option.value"
-            type="button"
-            role="tab"
-            :aria-selected="mode === option.value"
-            class="inline-flex items-center gap-1 py-1 pl-2.5 pr-1.5 text-xs font-medium transition-colors cursor-pointer first:rounded-l-full last:rounded-r-full"
-            :class="mode === option.value
-              ? 'bg-primary text-primary-foreground'
-              : 'text-muted-foreground hover:bg-muted hover:text-foreground'"
-            @click="setMode(option.value)"
-          >
-            <component :is="option.icon" class="size-3.5" />
-            {{ t(option.label) }}
-          </button>
-        </div>
+          @update:model-value="onModeChange"
+        />
       </div>
     </div>
 

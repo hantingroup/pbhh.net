@@ -7,6 +7,7 @@ import { userHasCapability } from '../auth/service'
 import { bus } from '../events/bus'
 import { jwtPlugin } from '../jwt'
 import { getLogDates, logBuffer, logListeners, readLogsByDate } from './logger'
+import { closeSshSession, handleSshMessage, openSshSession } from './ssh'
 import { getUpdateStatus, runUpdateScript } from './updater'
 
 const wsHandlers = new Map<ElysiaWS, {
@@ -68,6 +69,24 @@ export default new Elysia({ prefix: '/admin' })
       }
     },
     message() {},
+  })
+  .ws('/ssh', {
+    query: t.Object({}),
+    async open(ws) {
+      // Like `/ws` above: the module-level HTTP guard does not cover the WS upgrade.
+      const username = await usernameFromCredentials(ws.data.jwt, ws.data)
+      if (!username || !userHasCapability(username, 'admin')) {
+        ws.close()
+        return
+      }
+      await openSshSession(ws)
+    },
+    message(ws, msg) {
+      handleSshMessage(ws, msg)
+    },
+    close(ws) {
+      closeSshSession(ws)
+    },
   })
   .post('/update', ({ status }) => {
     const result = runUpdateScript()

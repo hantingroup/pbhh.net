@@ -29,6 +29,7 @@ const router = createRouter({
       children: [
         { path: 'log', component: () => import('@/views/admin/AdminBackend.vue') },
         { path: 'database', component: () => import('@/views/admin/AdminDatabase.vue') },
+        { path: 'ssh', component: () => import('@/views/admin/AdminSsh.vue'), meta: { capabilityRequired: 'admin' } },
       ],
     },
     { path: '/inbox', component: () => import('@/views/mail/Inbox.vue'), meta: { authRequired: true } },
