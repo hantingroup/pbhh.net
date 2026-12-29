@@ -138,7 +138,7 @@ export function competitions() {
 /**
  * Replace characters in text that are the answer or homophones of the answer with their pinyin.
  */
-export function censorText(text: string, answerChars: string[], answerPinyins: Set<string>): string {
+export function maskAnswer(text: string, answerChars: string[], answerPinyins: Set<string>): string {
   let result = ''
   let prevWasPinyin = false
   for (const char of text) {
@@ -159,7 +159,7 @@ export function censorText(text: string, answerChars: string[], answerPinyins: S
   return result
 }
 
-export function buildCensorMap(word: typeof hantingWords.$inferSelect): Record<string, string> {
+export function buildMaskMap(word: typeof hantingWords.$inferSelect): Record<string, string> {
   const answerChars = [...word.word]
   const answerPinyins = new Set(word.pinyin.normalize('NFC').split(/\s+/))
   const map: Record<string, string> = {}

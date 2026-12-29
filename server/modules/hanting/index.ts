@@ -29,7 +29,7 @@ export default new Elysia()
     return {
       ...word,
       pinyin: word.pinyin.normalize('NFC'),
-      censorMap: HantingService.buildCensorMap(word),
+      maskMap: HantingService.buildMaskMap(word),
       feedback: HantingService.getFeedback(key),
       userFeedback: username ? HantingService.getUserFeedback(key, username) : [],
     }
@@ -50,7 +50,7 @@ export default new Elysia()
       return {
         ...word,
         pinyin: word.pinyin.normalize('NFC'),
-        censorMap: HantingService.buildCensorMap(word),
+        maskMap: HantingService.buildMaskMap(word),
         feedback: HantingService.getFeedback(key),
         userFeedback: username ? HantingService.getUserFeedback(key, username) : [],
       }

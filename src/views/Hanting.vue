@@ -23,7 +23,7 @@ interface Word {
   pinyin: string
   definition: string
   example: string
-  censorMap: Record<string, string>
+  maskMap: Record<string, string>
   feedback: FeedbackCount[]
   userFeedback: string[]
 }
@@ -127,8 +127,8 @@ function hasFeedback(type: string) {
   return word.value?.userFeedback.includes(type) ?? false
 }
 
-function censorText(text: string) {
-  const map = word.value?.censorMap
+function maskAnswer(text: string) {
+  const map = word.value?.maskMap
   if (!map || !text)
     return text
   let result = ''
@@ -381,10 +381,10 @@ onMounted(async () => {
           </ruby>
         </p>
         <p v-if="word.definition" class="text-sm text-muted-foreground">
-          {{ showAnswer ? word.definition : censorText(word.definition) }}
+          {{ showAnswer ? word.definition : maskAnswer(word.definition) }}
         </p>
         <p v-if="word.example" class="text-sm text-muted-foreground text-start whitespace-pre-wrap">
-          {{ showAnswer ? word.example : censorText(word.example) }}
+          {{ showAnswer ? word.example : maskAnswer(word.example) }}
         </p>
       </div>
 
